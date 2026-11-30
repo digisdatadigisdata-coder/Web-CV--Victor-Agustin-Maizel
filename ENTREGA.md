@@ -30,3 +30,9 @@ El sitio se comparte como propuesta solicitada por la persona. La aclaración co
 ## Publicación y entrega
 
 Pendientes de completar tras subir este commit: publicación de producción, verificación HTTPS de la URL final y entrega del enlace en el hilo de LinkedIn donde se solicitó.
+## Publicación y entrega
+
+- Dominio: https://victoragustinmaizel.digisdatadevs.com.ar/ — HTTPS y respuesta HTTP 200 verificados el 2026-11-30.
+- Vercel: proyecto `prj_mdPVndnjJZNiXdWtf69bEpCzdeOo`; producción Git conectada, rama `main`; deploy inicial `dpl_382GSKK9X5VAY5SY1VGksrsoxhMW`, estado READY.
+- Commit de la web: `86b77465e86cfddf1ab4b1c5b190bf5d95fbd2b3` (`Completa demo de Victor Agustin Maizel`).
+- El 2026-11-30 a las 17:19 (Buenos Aires) se envió la propuesta y el enlace en respuesta a su solicitud expresa en el hilo de LinkedIn. Mensaje visible y vista previa del dominio confirmados. URL del hilo: `https://www.linkedin.com/messaging/thread/2-YjQ1ODMyNzEtZTNjOC00MDc2LWI4M2UtZTdiOGNiYTk4ZGNkXzEwMA==/`.
