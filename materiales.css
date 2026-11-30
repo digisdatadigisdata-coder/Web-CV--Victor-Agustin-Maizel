@@ -1,0 +1,44 @@
+/* materiales.css — Biblioteca OPCIONAL de materiales premium (terminación de objetos del oficio).
+   Destilada de las webs aprobadas. NO define composición ni layout: solo cómo se ve un material.
+   Se tiñe con variables; cada web elige qué materiales usa según su concepto (no usar todos).
+   Cargar después de chasis.css y antes de style.css. */
+
+:root{
+  --mat-papel:#ffffff;            /* hoja */
+  --mat-papel-borde:#00000014;
+  --mat-material:#c9a46e;         /* carpeta, sobre, cartón (kraft por defecto) */
+  --mat-material-borde:#927449;
+  --mat-tinta:var(--prota,#34536e);/* sellos, marcas */
+  --mat-metal:#55564f;            /* clip, presilla */
+  --mat-sombra:0 1px 0 #00000014,0 12px 28px -16px #0000004d;
+  --mat-sombra-alta:0 2px 0 #0000000f,0 24px 48px -24px #00000059;
+}
+
+/* Hoja de papel: blanca, borde casi invisible, sombra en capas, giro leve opcional (--giro) */
+.mat-hoja{background:var(--mat-papel);border:1px solid var(--mat-papel-borde);box-shadow:var(--mat-sombra);transform:rotate(var(--giro,0deg))}
+.mat-hoja--alta{box-shadow:var(--mat-sombra-alta)}
+/* Pila: la hoja de atrás asoma 6px y gira distinto */
+.mat-pila{position:relative}
+.mat-pila::before{content:"";position:absolute;inset:6px -6px -6px 6px;background:var(--mat-papel);border:1px solid var(--mat-papel-borde);box-shadow:var(--mat-sombra);transform:rotate(1.4deg);z-index:-1}
+
+/* Material de objeto (carpeta, sobre): color del material + borde un tono más oscuro */
+.mat-objeto{background:var(--mat-material);border:1px solid var(--mat-material-borde);box-shadow:var(--mat-sombra-alta)}
+/* Pestaña con rótulo (siempre con texto real). Se ubica arriba del objeto. */
+.mat-pestana{display:inline-block;padding:6px 22px 5px;background:var(--mat-material);border:1px solid var(--mat-material-borde);border-bottom:0;clip-path:polygon(0 100%,0 22%,5% 0,95% 0,100% 22%,100% 100%);font-size:13px;font-weight:700;letter-spacing:.01em}
+.mat-pestana.is-activa{background:var(--mat-papel);color:var(--mat-tinta)}
+
+/* Sello de tinta: doble borde, mayúsculas, giro leve, tinta no plena. Texto real del oficio. */
+.mat-sello{display:inline-block;padding:7px 14px;border:2px solid var(--mat-tinta);outline:1px solid var(--mat-tinta);outline-offset:3px;color:var(--mat-tinta);font-weight:800;font-size:clamp(13px,1.05vw,17px);letter-spacing:.06em;text-transform:uppercase;line-height:1.05;transform:rotate(var(--giro,-4deg));opacity:.9;mix-blend-mode:multiply}
+
+/* Clip metálico: se posiciona sobre el borde de una hoja (left/top desde la web) */
+.mat-clip{position:absolute;width:30px;height:84px;border:4px solid var(--mat-metal);border-radius:18px;transform:rotate(12deg);box-shadow:1px 1px 0 #ffffffb3,inset 1px 1px 0 #ffffff80;pointer-events:none;z-index:2}
+
+/* Pie de foto / microtexto del oficio: chico, real, nunca compite */
+.mat-pie{font-size:13px;line-height:1.3;letter-spacing:.01em;opacity:.72}
+.mat-folio{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+
+/* Foto como objeto: marco de papel + pie. La foto conserva su color. */
+.mat-foto{background:var(--mat-papel);padding:clamp(8px,1vw,14px) clamp(8px,1vw,14px) clamp(28px,2.6vw,40px);box-shadow:var(--mat-sombra-alta);transform:rotate(var(--giro,-2deg))}
+.mat-foto img{display:block;width:100%;height:auto;object-fit:cover}
+
+@media (prefers-reduced-motion:reduce){.mat-hoja,.mat-sello,.mat-foto{transform:none}}

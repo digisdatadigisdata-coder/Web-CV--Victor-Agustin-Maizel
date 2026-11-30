@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+  <title>{{NOMBRE}} · {{ROL}}</title>
+  <meta name="description" content="{{DESCRIPCION}}">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://{{DOMINIO}}/">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="{{NOMBRE}} · {{ROL}}">
+  <meta property="og:description" content="{{DESCRIPCION}}">
+  <meta property="og:url" content="https://{{DOMINIO}}/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "{{NOMBRE}}",
+    "jobTitle": "{{ROL}}",
+    "url": "https://{{DOMINIO}}/"
+  }
+  </script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      d.classList.add('js');
+      if (rm || (location.hash && location.hash !== '#top')) {
+        d.classList.add('is-ready');
+        window.__loaderDone = function () { d.classList.add('is-ready'); };
+        return;
+      }
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      d.classList.add('is-loading');
+      window.__loaderDone = function () {
+        if (d.classList.contains('is-ready') || d.classList.contains('is-leaving')) return;
+        d.classList.add('is-leaving');
+        document.dispatchEvent(new Event('site:reveal'));
+        setTimeout(function () {
+          d.classList.remove('is-loading', 'is-leaving');
+          d.classList.add('is-ready');
+          document.dispatchEvent(new Event('site:ready'));
+        }, 900);
+      };
+      setTimeout(window.__loaderDone, 5000);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="{{URL_GOOGLE_FONTS}}" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="{{URL_GOOGLE_FONTS}}" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/chasis.css">
+  <link rel="stylesheet" href="/materiales.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js" defer></script>
+  <script src="/inercia.js" defer></script>
+  <script src="/chasis.js" defer></script>
+  <script src="/movimientos.js" defer></script>
+  <script src="/main.js" defer></script>
+  <noscript><style>.loader{display:none!important}html.is-loading{overflow:auto}</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <div class="loader" data-exit="up" aria-hidden="true">
+    <div class="loader-card">
+      <div class="loader-row loader-top"><span>{{PROFESION_CORTA}}</span><span>{{CIUDAD}}</span></div>
+      <i class="loader-rule"></i>
+      <div class="loader-art">
+        <!-- Dibujo SVG propio del oficio -->
+      </div>
+      <i class="loader-rule"></i>
+      <div class="loader-row loader-bottom"><strong>{{NOMBRE}}</strong><span>{{INSTITUCION_DESTACADA}}</span></div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="shell nav-inner">
+      <a class="nav-brand" href="#contenido">{{NOMBRE}}</a>
+      <nav class="nav-links" aria-label="Secciones">
+        <!-- Links de ancla reales -->
+      </nav>
+      <button class="nav-cta open-contact" type="button" data-contact>Agendá una llamada</button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Escenas únicas de la persona. La última sección lleva data-last-section. -->
+  </main>
+
+  <dialog id="contact-dialog" aria-labelledby="dlg-title" data-name="{{NOMBRE}}">
+    <div class="dlg-head">
+      <h2 id="dlg-title">Agendá una llamada</h2>
+      <button class="dlg-close close" type="button" data-close aria-label="Cerrar">×</button>
+    </div>
+    <p class="dlg-note">Agenda de ejemplo: así se va a ver el calendario cuando esté conectado al del profesional. Por ahora no reserva turnos reales.</p>
+    <div id="dlg-agenda" class="dlg-agenda" role="group" aria-label="Horarios de ejemplo"></div>
+    <p id="agenda-status" class="dlg-status" role="status" aria-live="polite"></p>
+  </dialog>
+
+  <a class="digisdata-badge" href="https://digisdatadevs.com.ar" target="_blank" rel="noopener noreferrer" aria-label="Sitio desarrollado por Digisdata">
+    <img src="/digisdata-logo.png" alt="Digisdata" width="22" height="22">
+  </a>
+</body>
+</html>
