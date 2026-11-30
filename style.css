@@ -212,19 +212,73 @@ summary:focus-visible {
   letter-spacing: -.025em;
 }
 
+/* El dibujo entra pieza por pieza desde el primer cuadro del loader
+   y después sigue en movimiento suave hasta que el loader sale. */
+
 .loader-folder {
-  transform-origin: center;
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity .95s var(--motion-ease),
-    transform .95s var(--motion-ease);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ld-folder-float 1.3s 1.1s ease-in-out infinite alternate;
 }
 
-html.is-leaving .loader-folder,
-html.is-ready .loader-folder {
-  opacity: 1;
-  transform: none;
+.loader-folder > path {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ld-piece .55s var(--motion-ease) both;
+}
+
+.loader-folder > path:nth-child(1) { animation-delay: 0s; }
+.loader-folder > path:nth-child(2) { animation-delay: .08s; }
+.loader-folder > path:nth-child(3) { animation-delay: .16s; }
+.loader-folder > path:nth-child(13) { animation-delay: .22s; }
+.loader-folder > path:nth-child(8) { animation-delay: .30s; }
+
+.loader-folder > path:nth-child(n+4):nth-child(-n+7) {
+  transform-origin: 0 50%;
+  animation-name: ld-tab;
+}
+
+.loader-folder > path:nth-child(4) { animation-delay: .26s; }
+.loader-folder > path:nth-child(5) { animation-delay: .32s; }
+.loader-folder > path:nth-child(6) { animation-delay: .38s; }
+.loader-folder > path:nth-child(7) { animation-delay: .44s; }
+
+.loader-folder > path:nth-child(9),
+.loader-folder > path:nth-child(11),
+.loader-folder > path:nth-child(12) {
+  transform-origin: 0 50%;
+  animation-name: ld-write;
+}
+
+.loader-folder > path:nth-child(9) { animation-delay: .36s; }
+.loader-folder > path:nth-child(11) { animation-delay: .44s; }
+.loader-folder > path:nth-child(12) { animation-delay: .50s; }
+
+.loader-folder > path:nth-child(10) {
+  transform-origin: 50% 0;
+  animation-name: ld-clip;
+  animation-delay: .54s;
+}
+
+@keyframes ld-piece {
+  from { opacity: 0; transform: translateY(22px) rotate(-1.5deg); }
+}
+
+@keyframes ld-tab {
+  from { opacity: 0; transform: translateX(-18px); }
+}
+
+@keyframes ld-write {
+  from { opacity: 0; transform: scaleX(0); }
+}
+
+@keyframes ld-clip {
+  from { opacity: 0; transform: translateY(-24px) rotate(-8deg); }
+}
+
+@keyframes ld-folder-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
 }
 
 /* ==========================================================
@@ -2117,7 +2171,8 @@ footer.footer {
     animation: none !important;
   }
 
-  .loader-folder {
+  .loader-folder,
+  .loader-folder > path {
     animation: none;
   }
 
