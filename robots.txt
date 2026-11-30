@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://victoragustinmaizel.digisdatadevs.com.ar/sitemap.xml

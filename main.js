@@ -1,850 +1,1114 @@
+/* ==========================================================
+   VICTOR AGUSTIN MAIZEL
+   Movimiento propio sobre KitBase + KitMov + KitInercia.
+
+   Desktop:
+   - Observación de cajas estables.
+   - Entrada única por nodo.
+   - Scroll ligado a objetos decorativos independientes.
+   - No scrub sobre textos ni retrato.
+
+   Mobile y tablet:
+   - Patrón .mob-anim + .rv + .in.
+   - IntersectionObserver con toggle.
+   - Sin GSAP propio, pin ni scrub.
+
+   La agenda y el comportamiento de la navbar siguen
+   exclusivamente en chasis.js.
+   ========================================================== */
 
 "use strict";
 
 (() => {
-
   const root = document.documentElement;
 
-  const mobileQuery = window.matchMedia("(max-width: 900px)");
+  const $ = (selector, scope = document) =>
+    scope.querySelector(selector);
 
-  const reducedMotionQuery = window.matchMedia(
+  const $$ = (selector, scope = document) =>
+    Array.from(scope.querySelectorAll(selector));
+
+  const mobileQuery = matchMedia("(max-width: 900px)");
+
+  const reducedQuery = matchMedia(
     "(prefers-reduced-motion: reduce)"
   );
 
+  const hasObserver = "IntersectionObserver" in window;
 
-  /* =======================================================
-     01 — REVEAL INDIVIDUAL / ONCE
-     ======================================================= */
+  const targets = $$(".rv");
 
-  function initReveals() {
+  const watchers = $$(".watch").filter((watcher) =>
+    Array.from(watcher.children).some(
+      (child) => child.classList.contains("rv")
+    )
+  );
 
-    const watchers = Array.from(
-      document.querySelectorAll(".rv-watch")
-    ).filter((watcher) => {
+  const entered = new WeakSet();
 
-      return (
-        !watcher.closest(".site-footer") &&
-        !watcher.closest("#contact-dialog")
-      );
+  let desktopObserver = null;
+  let mobileObserver = null;
+  let motionContext = null;
+  let refreshFrame = 0;
+  let readyForScenes = false;
+  let configuredMode = null;
+  let loaderRevealing =
+    !root.classList.contains("is-loading");
 
+  /* ========================================================
+     HELPERS DE VISIBILIDAD
+     ======================================================== */
+
+  function isAvailable(element) {
+    return element.getClientRects().length > 0;
+  }
+
+  function intersectsViewport(element, bottomMargin = 0) {
+    if (!isAvailable(element)) return false;
+
+    const rect = element.getBoundingClientRect();
+
+    const viewportHeight =
+      document.documentElement.clientHeight || innerHeight;
+
+    const viewportWidth =
+      document.documentElement.clientWidth || innerWidth;
+
+    return (
+      rect.bottom > 0 &&
+      rect.top < viewportHeight - bottomMargin &&
+      rect.right > 0 &&
+      rect.left < viewportWidth
+    );
+  }
+
+  function directTargets(watcher) {
+    return Array.from(watcher.children).filter(
+      (child) => child.classList.contains("rv")
+    );
+  }
+
+  function markEntered(element) {
+    if (!element) return;
+
+    entered.add(element);
+    element.classList.add("entered");
+  }
+
+  function revealWatcher(watcher) {
+    if (!watcher) return;
+
+    directTargets(watcher).forEach(markEntered);
+
+    if (desktopObserver) {
+      desktopObserver.unobserve(watcher);
+    }
+  }
+
+  function revealAll() {
+    targets.forEach((element) => {
+      markEntered(element);
+      element.classList.add("in");
     });
+  }
 
-    let observer = null;
+  function stopObservers() {
+    desktopObserver?.disconnect();
+    mobileObserver?.disconnect();
 
-    function reveal(watcher) {
+    desktopObserver = null;
+    mobileObserver = null;
+  }
 
-      /*
-        Solo se modifica el hijo directo.
+  function revealElementImmediately(element) {
+    if (!element) return;
 
-        El contenedor observado conserva sus dimensiones,
-        visibilidad y posición originales.
-      */
+    element.style.transition = "none";
 
-      Array.from(watcher.children).forEach((child) => {
+    markEntered(element);
+    element.classList.add("in");
 
-        if (child.classList.contains("rv")) {
-          child.classList.add("in");
-        }
-
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        element.style.removeProperty("transition");
       });
+    });
+  }
 
-      if (observer) {
-        observer.unobserve(watcher);
+  function revealVisible({ includeHero = false } = {}) {
+    watchers.forEach((watcher) => {
+      if (!intersectsViewport(watcher)) return;
+
+      directTargets(watcher).forEach((element) => {
+        if (
+          element.hasAttribute("data-intro") &&
+          !loaderRevealing &&
+          !includeHero
+        ) return;
+
+        markEntered(element);
+        element.classList.add("in");
+      });
+    });
+  }
+
+  /* ========================================================
+     AJUSTE TIPOGRÁFICO DEL HERO
+
+     Se miden las dos líneas completas con Arial.
+     Se cambia font-size; nunca scaleX o scaleY.
+     El contenedor conserva su tamaño lógico.
+     ======================================================== */
+
+  function measureHero() {
+    const name = $(".hero-name");
+
+    if (!name) return;
+
+    name.style.removeProperty("font-size");
+
+    const computed = getComputedStyle(name);
+
+    const originalSize = parseFloat(computed.fontSize);
+
+    if (!originalSize || !name.clientWidth) return;
+
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+
+    if (!context) return;
+
+    context.font =
+      `${computed.fontWeight} ${originalSize}px Arial`;
+
+    const lines = $$(".name-line > .rv", name);
+
+    const widest = Math.max(
+      1,
+      ...lines.map((line) => {
+        const metrics = context.measureText(
+          line.textContent.trim()
+        );
+
+        return Math.max(
+          metrics.width,
+          (metrics.actualBoundingBoxLeft || 0) +
+          (metrics.actualBoundingBoxRight || metrics.width)
+        );
+      })
+    );
+
+    const availableWidth = name.clientWidth;
+
+    const widthLimit =
+      originalSize * (availableWidth - 8) / widest;
+
+    const heightLimit = innerHeight * 0.38;
+
+    const finalSize = Math.floor(
+      Math.min(originalSize, widthLimit, heightLimit)
+    );
+
+    if (Number.isFinite(finalSize) && finalSize > 0) {
+      name.style.fontSize = `${finalSize}px`;
+    }
+  }
+
+  /* ========================================================
+     DESKTOP — OBSERVACIÓN DEL PADRE ESTABLE
+
+     El observer no vigila el elemento transformado.
+     Nunca se elimina .entered.
+     ======================================================== */
+
+  function initDesktopObserver() {
+    if (!hasObserver) {
+      revealAll();
+      return;
+    }
+
+    desktopObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          const children = directTargets(entry.target);
+
+          const isIntro = children.some((element) =>
+            element.hasAttribute("data-intro")
+          );
+
+          if (isIntro && !loaderRevealing) return;
+
+          revealWatcher(entry.target);
+        });
+      },
+      {
+        rootMargin: "0px 0px -6% 0px",
+        threshold: 0
+      }
+    );
+
+    watchers.forEach((watcher) => {
+      const children = directTargets(watcher);
+
+      if (children.every((element) => entered.has(element))) {
+        return;
       }
 
-    }
+      desktopObserver.observe(watcher);
+    });
+  }
 
-    function updateMotionMode() {
+  /* ========================================================
+     MOBILE — PATRÓN EXACTO DEL KIT
 
-      const enabled =
-        mobileQuery.matches &&
-        !reducedMotionQuery.matches &&
-        "IntersectionObserver" in window;
+     Aquí .in sí se agrega y se quita.
+     .entered queda como memoria independiente del modo desktop.
+     ======================================================== */
 
-      root.classList.toggle("mob-anim", enabled);
-
-      /*
-        Nunca se elimina .in.
-        Nunca se vuelven a observar elementos revelados.
-        Los cambios de viewport no reinician animaciones.
-      */
-
-    }
-
-    if (!("IntersectionObserver" in window)) {
-
-      root.classList.remove("mob-anim");
-
-      watchers.forEach(reveal);
-
+  function initMobileObserver() {
+    if (!hasObserver) {
+      revealAll();
       return;
-
     }
 
-    observer = new IntersectionObserver(
+    const mobileTargets = targets.filter(
+      (element) => !element.closest("footer")
+    );
 
+    mobileObserver = new IntersectionObserver(
       (entries) => {
-
         entries.forEach((entry) => {
+          const element = entry.target;
+
+          if (
+            element.hasAttribute("data-intro") &&
+            !loaderRevealing
+          ) return;
+
+          element.classList.toggle(
+            "in",
+            entry.isIntersecting
+          );
 
           if (entry.isIntersecting) {
-            reveal(entry.target);
+            markEntered(element);
           }
-
         });
-
       },
-
       {
         rootMargin: "0px 0px -6% 0px",
         threshold: 0.08
       }
-
     );
 
-    const revealHashTarget = () => {
-      if (!window.location.hash) return;
-      const target = document.getElementById(window.location.hash.slice(1));
-      if (!target) return;
-      const section = target.closest("section") || target;
-      section.querySelectorAll(".rv").forEach((el) => {
-        el.style.transition = "none";
-        el.classList.add("in");
-      });
-    };
-    revealHashTarget();
-    window.addEventListener("hashchange", revealHashTarget);
+    mobileTargets.forEach((element) => {
+      mobileObserver.observe(element);
+    });
 
-    watchers.forEach((watcher) => {
+    targets.filter(
+      (element) => element.closest("footer")
+    ).forEach((element) => {
+      element.classList.add("in");
+    });
+  }
 
-      const children = Array.from(watcher.children).filter(
-        (child) => child.classList.contains("rv")
+  /* ========================================================
+     ANCLAS Y FOCO
+     ======================================================== */
+
+  function getHashTarget() {
+    if (!location.hash) return null;
+
+    try {
+      const id = decodeURIComponent(
+        location.hash.substring(1)
       );
 
-      if (!children.length) {
-        return;
-      }
-
-      const alreadyRevealed = children.every(
-        (child) => child.classList.contains("in")
-      );
-
-      if (!alreadyRevealed) {
-        observer.observe(watcher);
-      }
-
-    });
-
-    /*
-      El observer también registra los bloques recorridos
-      en escritorio, aunque allí no aplica animaciones.
-
-      Esto conserva el estado once al cambiar la orientación
-      o el tamaño de pantalla.
-    */
-
-    updateMotionMode();
-
-    function listenMedia(query, callback) {
-
-      if (typeof query.addEventListener === "function") {
-        query.addEventListener("change", callback);
-      } else if (typeof query.addListener === "function") {
-        query.addListener(callback);
-      }
-
+      return document.getElementById(id);
+    } catch {
+      return null;
     }
-
-    listenMedia(mobileQuery, updateMotionMode);
-
-    listenMedia(reducedMotionQuery, updateMotionMode);
-
-    /*
-      Accesibilidad: si se navega por teclado hasta un
-      elemento todavía oculto, se revela inmediatamente.
-    */
-
-    document.addEventListener("focusin", (event) => {
-
-      if (!(event.target instanceof Element)) {
-        return;
-      }
-
-      const watcher = event.target.closest(".rv-watch");
-
-      if (watcher) {
-        reveal(watcher);
-      }
-
-    });
-
   }
 
+  function revealDestination(target) {
+    if (!target) return;
 
-  /* =======================================================
-     02 — CONFIGURACIÓN DE AGENDA DEMOSTRATIVA
-     ======================================================= */
+    const scope =
+      target.closest("section") || target;
 
-  const AGENDA_CONFIG = Object.freeze({
-
-    timeZone: "America/Argentina/Buenos_Aires",
-
-    businessDays: 4,
-
-    exampleTimes: [
-      "09:00",
-      "10:30",
-      "12:00",
-      "14:00",
-      "15:30",
-      "17:00"
-    ]
-
-  });
-
-
-  /* =======================================================
-     03 — FECHAS
-     ======================================================= */
-
-  function getBuenosAiresDate() {
-
-    const formatter = new Intl.DateTimeFormat("en-CA", {
-
-      timeZone: AGENDA_CONFIG.timeZone,
-
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit"
-
-    });
-
-    const parts = formatter.formatToParts(new Date());
-
-    const values = {};
-
-    parts.forEach((part) => {
-
-      if (part.type !== "literal") {
-        values[part.type] = Number(part.value);
-      }
-
-    });
-
-    /*
-      La fecha se representa al mediodía UTC para hacer
-      operaciones de calendario sin cambios accidentales
-      de día por el huso horario del dispositivo.
-    */
-
-    return new Date(
-
-      Date.UTC(
-        values.year,
-        values.month - 1,
-        values.day,
-        12
-      )
-
-    );
-
-  }
-
-
-  function getNextBusinessDays(count) {
-
-    const dates = [];
-
-    const cursor = getBuenosAiresDate();
-
-    while (dates.length < count) {
-
-      cursor.setUTCDate(cursor.getUTCDate() + 1);
-
-      const day = cursor.getUTCDay();
-
-      // Se excluyen sábados y domingos.
-
-      if (day !== 0 && day !== 6) {
-        dates.push(new Date(cursor.getTime()));
-      }
-
-    }
-
-    return dates;
-
-  }
-
-
-  function getDateKey(date) {
-
-    return [
-
-      date.getUTCFullYear(),
-
-      String(date.getUTCMonth() + 1).padStart(2, "0"),
-
-      String(date.getUTCDate()).padStart(2, "0")
-
-    ].join("-");
-
-  }
-
-
-  function formatDate(date, options) {
-
-    return new Intl.DateTimeFormat("es-AR", {
-
-      ...options,
-
-      timeZone: "UTC"
-
-    }).format(date);
-
-  }
-
-
-  /* =======================================================
-     04 — CALENDARIO DE RESPALDO
-
-     Se ejecuta sobre el calendario de ejemplo incluido
-     en index.html únicamente si el chasis no ha poblado
-     los contenedores previstos.
-     ======================================================= */
-
-  function initDemoCalendar(dialog) {
-
-    const calendar = dialog.querySelector("[data-demo-calendar]");
-
-    if (!calendar) {
+    if (scope === document.body) {
+      revealVisible({ includeHero: true });
       return;
     }
 
-    const daysContainer = calendar.querySelector(
-      "[data-agenda-days]"
-    );
+    const heading = $("h1, h2, h3", scope);
 
-    const timesContainer = calendar.querySelector(
-      "[data-agenda-times]"
-    );
-
-    const selection = calendar.querySelector(
-      "[data-agenda-selection]"
-    );
-
-    if (!daysContainer || !timesContainer || !selection) {
-      return;
+    if (heading) {
+      $$(".rv", heading).forEach(
+        revealElementImmediately
+      );
     }
-
-    /*
-      No reemplazar contenido generado previamente
-      por una implementación del kit.
-    */
 
     if (
-      daysContainer.children.length > 0 ||
-      timesContainer.children.length > 0
+      target.classList.contains("rv") ||
+      target.classList.contains("watch")
     ) {
-      return;
-    }
-
-    const dates = getNextBusinessDays(
-      AGENDA_CONFIG.businessDays
-    );
-
-    if (!dates.length) {
-      return;
-    }
-
-    let selectedDate = dates[0];
-
-    let selectedTime = null;
-
-
-    function createSpan(className, text) {
-
-      const span = document.createElement("span");
-
-      span.className = `${className} rv`;
-
-      span.textContent = text;
-
-      return span;
-
-    }
-
-
-    function updateSelection() {
-
-      if (!selectedTime) {
-
-        selection.textContent =
-          "Seleccioná un horario de ejemplo.";
-
-        return;
-
+      if (target.classList.contains("rv")) {
+        revealElementImmediately(target);
       }
 
-      const fullDate = formatDate(selectedDate, {
-
-        weekday: "long",
-        day: "numeric",
-        month: "long"
-
-      });
-
-      selection.textContent =
-        `Horario de ejemplo: ${fullDate}, ` +
-        `${selectedTime} h (Buenos Aires).`;
-
-    }
-
-
-    function updateDayButtons() {
-
-      const activeKey = getDateKey(selectedDate);
-
-      daysContainer.querySelectorAll("button").forEach(
-
-        (button) => {
-
-          button.setAttribute(
-
-            "aria-pressed",
-
-            String(button.dataset.date === activeKey)
-
-          );
-
-        }
-
+      directTargets(target).forEach(
+        revealElementImmediately
       );
-
     }
 
-
-    function updateTimeButtons() {
-
-      timesContainer.querySelectorAll("button").forEach(
-
-        (button) => {
-
-          button.setAttribute(
-
-            "aria-pressed",
-
-            String(button.dataset.time === selectedTime)
-
-          );
-
-        }
-
-      );
-
-    }
-
-
-    function renderDays() {
-
-      const fragment = document.createDocumentFragment();
-
-      dates.forEach((date) => {
-
-        const button = document.createElement("button");
-
-        button.type = "button";
-
-        button.className = "agenda-day rv";
-
-        button.dataset.date = getDateKey(date);
-
-        button.setAttribute(
-
-          "aria-label",
-
-          formatDate(date, {
-
-            weekday: "long",
-            day: "numeric",
-            month: "long"
-
-          })
-
+    $$(".watch", scope).forEach((watcher) => {
+      if (intersectsViewport(watcher)) {
+        directTargets(watcher).forEach(
+          revealElementImmediately
         );
-
-        const weekday = formatDate(date, {
-
-          weekday: "short"
-
-        }).replace(/\.$/, "");
-
-        const month = formatDate(date, {
-
-          month: "short"
-
-        }).replace(/\.$/, "");
-
-        button.append(
-
-          createSpan("agenda-day-name", weekday),
-
-          createSpan(
-            "agenda-day-number",
-            String(date.getUTCDate())
-          ),
-
-          createSpan("agenda-day-month", month)
-
-        );
-
-        button.addEventListener("click", () => {
-
-          selectedDate = date;
-
-          selectedTime = null;
-
-          updateDayButtons();
-
-          updateTimeButtons();
-
-          updateSelection();
-
-        });
-
-        fragment.appendChild(button);
-
-      });
-
-      daysContainer.appendChild(fragment);
-
-      updateDayButtons();
-
-    }
-
-
-    function renderTimes() {
-
-      const fragment = document.createDocumentFragment();
-
-      AGENDA_CONFIG.exampleTimes.forEach((time) => {
-
-        const button = document.createElement("button");
-
-        button.type = "button";
-
-        button.className = "agenda-time rv";
-
-        button.dataset.time = time;
-
-        button.textContent = time;
-
-        button.setAttribute(
-
-          "aria-label",
-
-          `${time}, horario de ejemplo`
-
-        );
-
-        button.setAttribute("aria-pressed", "false");
-
-        button.addEventListener("click", () => {
-
-          selectedTime = time;
-
-          updateTimeButtons();
-
-          updateSelection();
-
-        });
-
-        fragment.appendChild(button);
-
-      });
-
-      timesContainer.appendChild(fragment);
-
-    }
-
-
-    renderDays();
-
-    renderTimes();
-
-    updateSelection();
-
+      }
+    });
   }
 
+  document.addEventListener("focusin", (event) => {
+    const element = event.target;
 
-  /* =======================================================
-     05 — INTEGRACIÓN CON #contact-dialog
+    if (!(element instanceof Element)) return;
 
-     chasis.js se carga antes que main.js.
+    if (element.closest("#contact-dialog")) return;
 
-     Se utiliza un único diálogo, compartido por todos
-     los botones de contacto.
+    if (element.classList.contains("rv")) {
+      revealElementImmediately(element);
+    }
 
-     El respaldo nativo solo actúa cuando el diálogo
-     no fue abierto o cerrado previamente por el kit.
-     ======================================================= */
+    const watcher = element.closest(".watch");
 
-  function initContactDialog() {
+    if (watcher) {
+      directTargets(watcher).forEach(
+        revealElementImmediately
+      );
+    }
+  });
 
-    const dialog = document.getElementById("contact-dialog");
+  document.addEventListener("click", (event) => {
+    const target = event.target;
 
-    if (!dialog) {
+    if (!(target instanceof Element)) return;
+
+    const link = target.closest('a[href^="#"]');
+
+    if (!link) return;
+
+    const raw = link.getAttribute("href");
+
+    if (!raw || raw === "#") return;
+
+    try {
+      const destination = document.getElementById(
+        decodeURIComponent(raw.substring(1))
+      );
+
+      revealDestination(destination);
+    } catch {
+      /* El enlace nativo conserva su comportamiento. */
+    }
+  });
+
+  addEventListener("hashchange", () => {
+    revealDestination(getHashTarget());
+  });
+
+  /* ========================================================
+     MOVIMIENTO FÍSICO DESKTOP
+
+     Se crean como máximo tres pins propios:
+     1. Hero: planos opuestos.
+     2. Legajo: índice de cuatro paradas.
+     3. Formación: desplazamiento de material académico.
+
+     Los pins se habilitan únicamente si la caja entra
+     completa en la zona útil.
+
+     En escenas compactas que excedan esa zona se usa
+     profundidad en flujo, sin fijarlas.
+     ======================================================== */
+
+  function canUseDesktopScenes() {
+    return (
+      readyForScenes &&
+      !mobileQuery.matches &&
+      !reducedQuery.matches &&
+      window.gsap &&
+      window.ScrollTrigger
+    );
+  }
+
+  function safeViewportHeight() {
+    const nav = $(".nav");
+
+    const navHeight =
+      nav?.getBoundingClientRect().height || 68;
+
+    return Math.max(
+      0,
+      innerHeight - navHeight - 42
+    );
+  }
+
+  function stageFits(stage) {
+    if (!stage) return false;
+
+    const height = stage.getBoundingClientRect().height;
+
+    return (
+      height > 0 &&
+      height <= safeViewportHeight()
+    );
+  }
+
+  function pinStart() {
+    const nav = $(".nav");
+
+    return `top ${Math.ceil(
+      nav?.getBoundingClientRect().height || 68
+    ) + 12}px`;
+  }
+
+  function destroyDesktopScenes() {
+    if (motionContext) {
+      motionContext.revert();
+      motionContext = null;
+    }
+  }
+
+  function createHeroMotion() {
+    const stage = $('[data-stage="hero"]');
+
+    if (!stage) return;
+
+    const photoPlane = $(".hero-photo-plane", stage);
+    const separator = $(".hero-separator", stage);
+    const edge = $(".hero-edge", stage);
+
+    if (!photoPlane || !separator) return;
+
+    if (stageFits(stage)) {
+      const timeline = gsap.timeline({
+        defaults: {
+          ease: "none"
+        },
+        scrollTrigger: {
+          trigger: stage,
+          start: pinStart,
+          end: () => `+=${Math.round(innerHeight * .38)}`,
+          scrub: .6,
+          pin: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true
+        }
+      });
+
+      timeline.to(photoPlane, {
+        y: -18,
+        x: 5,
+        duration: 1
+      }, 0);
+
+      timeline.to(separator, {
+        y: 16,
+        scaleY: .76,
+        duration: 1
+      }, 0);
+
+      if (edge) {
+        timeline.to(edge, {
+          y: 25,
+          duration: 1
+        }, 0);
+      }
+    } else if (window.KitMov) {
+      KitMov.profundidad(stage, [
+        { el: photoPlane, z: .25 },
+        { el: separator, z: -.35 }
+      ], {
+        recorrido: 6
+      });
+    }
+  }
+
+  function createServicesMotion() {
+    const section = $("#servicios");
+    const binding = $(".service-binding");
+
+    if (!section || !binding) return;
+
+    gsap.fromTo(
+      binding,
+      {
+        scaleX: .76
+      },
+      {
+        scaleX: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 85%",
+          end: "top 28%",
+          scrub: .6
+        }
+      }
+    );
+  }
+
+  /* ========================================================
+     ESCENA FIRMA
+
+     0%: primera ficha en posición de lectura.
+     33%: cursor y pestaña de capacitación.
+     66%: cursor y pestaña de gestión.
+     100%: cursor y pestaña de trayectoria.
+
+     Cada tramo fijado utiliza aproximadamente 42svh.
+     No hay textos superpuestos ni intercambio de contenido.
+     El movimiento ocurre en el material del índice.
+     ======================================================== */
+
+  function createDossierMotion() {
+    const stage = $('[data-stage="dossier"]');
+
+    if (!stage) return;
+
+    const cursor = $(".dossier-cursor", stage);
+    const slips = $$(".dossier-slip", stage);
+    const photo = $(".training-photo-plane", stage);
+
+    if (!cursor || slips.length !== 4) return;
+
+    const pinned = stageFits(stage);
+
+    const timeline = gsap.timeline({
+      defaults: {
+        ease: "none"
+      },
+      scrollTrigger: {
+        trigger: stage,
+        start: pinned ? pinStart : "top 82%",
+        end: pinned
+          ? () => `+=${Math.round(innerHeight * 1.26)}`
+          : "bottom 18%",
+        scrub: .65,
+        pin: pinned,
+        anticipatePin: pinned ? 1 : 0,
+        invalidateOnRefresh: true
+      }
+    });
+
+    gsap.set(slips.slice(1), {
+      y: -6,
+      scaleY: .32,
+      transformOrigin: "center bottom"
+    });
+
+    for (let i = 1; i < 4; i += 1) {
+      const time = i - 1;
+
+      timeline.to(cursor, {
+        yPercent: i * 100,
+        duration: .84,
+        ease: "power2.inOut"
+      }, time);
+
+      timeline.to(slips[i], {
+        y: 0,
+        scaleY: 1,
+        duration: .84,
+        ease: "power2.out"
+      }, time);
+
+      timeline.to({}, {
+        duration: .16
+      }, time + .84);
+    }
+
+    if (photo) {
+      timeline.fromTo(
+        photo,
+        {
+          y: 5
+        },
+        {
+          y: -5,
+          duration: 3,
+          ease: "none"
+        },
+        0
+      );
+    }
+  }
+
+  /* ========================================================
+     EDUCACIÓN
+
+     Movimiento independiente del plano fotográfico y pestaña.
+     Los textos académicos no se transforman con scrub.
+     ======================================================== */
+
+  function createEducationMotion() {
+    const stage = $('[data-stage="education"]');
+
+    if (!stage) return;
+
+    const photo = $(".books-photo-plane", stage);
+    const tab = $(".education-file-tab", stage);
+
+    if (!photo || !tab) return;
+
+    if (stageFits(stage)) {
+      const timeline = gsap.timeline({
+        defaults: {
+          ease: "none"
+        },
+        scrollTrigger: {
+          trigger: stage,
+          start: pinStart,
+          end: () => `+=${Math.round(innerHeight * .35)}`,
+          scrub: .6,
+          pin: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true
+        }
+      });
+
+      timeline.fromTo(photo, {
+        x: 0,
+        y: 0
+      }, {
+        x: 10,
+        y: -12,
+        duration: 1
+      }, 0);
+
+      timeline.fromTo(tab, {
+        scaleX: .5
+      }, {
+        scaleX: 1,
+        duration: 1
+      }, 0);
+    } else if (window.KitMov) {
+      KitMov.profundidad(stage, [
+        { el: photo, z: .3 },
+        { el: tab, z: -.2 }
+      ], {
+        recorrido: 5
+      });
+    }
+  }
+
+  function createClosingMotion() {
+    const section = $("#contacto");
+    const tab = $(".contact-file-tab", section || document);
+
+    if (!section || !tab) return;
+
+    gsap.fromTo(
+      tab,
+      {
+        scaleX: .6
+      },
+      {
+        scaleX: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 88%",
+          end: "top 35%",
+          scrub: .6
+        }
+      }
+    );
+  }
+
+  function initDesktopScenes() {
+    destroyDesktopScenes();
+
+    if (!canUseDesktopScenes()) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    motionContext = gsap.context(() => {
+      createHeroMotion();
+      createServicesMotion();
+      createDossierMotion();
+      createEducationMotion();
+      createClosingMotion();
+    }, $("#contenido"));
+
+    ScrollTrigger.refresh();
+  }
+
+  /* ========================================================
+     REFRESH
+
+     Refrescar dimensiones no cambia .entered.
+     No se reinstalan entradas ni keyframes.
+     ======================================================== */
+
+  function requestSceneRefresh() {
+    if (!canUseDesktopScenes()) return;
+
+    cancelAnimationFrame(refreshFrame);
+
+    refreshFrame = requestAnimationFrame(() => {
+      measureHero();
+      ScrollTrigger.refresh();
+    });
+  }
+
+  /* ========================================================
+     CAMBIOS DE MODO
+     ======================================================== */
+
+  function configureMotion() {
+    const mode = reducedQuery.matches || !hasObserver
+      ? "static"
+      : mobileQuery.matches
+        ? "mobile"
+        : "desktop";
+
+    if (configuredMode === mode) return;
+
+    configuredMode = mode;
+
+    stopObservers();
+    destroyDesktopScenes();
+
+    /*
+      Marcar primero las piezas visibles impide que se
+      oculten al cambiar la orientación o el breakpoint.
+    */
+
+    revealVisible();
+
+    root.classList.toggle(
+      "mob-anim",
+      mode === "mobile"
+    );
+
+    root.classList.toggle(
+      "desk-anim",
+      mode === "desktop"
+    );
+
+    if (mode === "static") {
+      revealAll();
       return;
     }
 
-    initDemoCalendar(dialog);
+    if (mode === "mobile") {
+      initMobileObserver();
+    } else {
+      initDesktopObserver();
 
-    let lastTrigger = null;
+      if (readyForScenes) {
+        initDesktopScenes();
+      }
+    }
 
+    revealDestination(getHashTarget());
+  }
 
-    function openFallback(trigger) {
+  function listenMedia(query, handler) {
+    if (typeof query.addEventListener === "function") {
+      query.addEventListener("change", handler);
+    } else if (typeof query.addListener === "function") {
+      query.addListener(handler);
+    }
+  }
 
-      lastTrigger = trigger;
+  listenMedia(mobileQuery, configureMotion);
+  listenMedia(reducedQuery, configureMotion);
 
+  /* ========================================================
+     EXPEDIENTES DESPLEGABLES
+
+     Comportamiento nativo de details.
+     El contenido existe íntegramente en el HTML.
+     No se usa fetch ni se fabrican descripciones.
+     ======================================================== */
+
+  $$(".experience-details").forEach((details) => {
+    details.addEventListener("toggle", () => {
+      if (details.open) {
+        requestAnimationFrame(() => {
+          $$(".watch", details).forEach((watcher) => {
+            if (intersectsViewport(watcher)) {
+              directTargets(watcher).forEach((element) => {
+                markEntered(element);
+                element.classList.add("in");
+              });
+            }
+
+            if (
+              desktopObserver &&
+              !directTargets(watcher).every(
+                (element) => entered.has(element)
+              )
+            ) {
+              desktopObserver.observe(watcher);
+            }
+          });
+        });
+      }
+
+      requestSceneRefresh();
+    });
+  });
+
+  /* ========================================================
+     ESTADO ACTIVO DE NAVEGACIÓN
+
+     No interviene en el ocultamiento de la navbar.
+     ======================================================== */
+
+  function initNavigationState() {
+    if (!hasObserver) return;
+
+    const links = $$('.nav-links a[href^="#"]');
+
+    if (!links.length) return;
+
+    const sections = links.map((link) => {
+      const id = link.getAttribute("href").substring(1);
+
+      return document.getElementById(id);
+    }).filter(Boolean);
+
+    const navigationObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          links.forEach((link) => {
+            if (
+              link.getAttribute("href") ===
+              `#${entry.target.id}`
+            ) {
+              link.setAttribute(
+                "aria-current",
+                "location"
+              );
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+        });
+      },
+      {
+        rootMargin: "-20% 0px -65% 0px",
+        threshold: 0
+      }
+    );
+
+    sections.forEach((section) => {
+      navigationObserver.observe(section);
+    });
+  }
+
+  /* ========================================================
+     APERTURA ÚNICA DEL HERO
+     ======================================================== */
+
+  function revealIntro() {
+    if (loaderRevealing) return;
+
+    loaderRevealing = true;
+
+    $$("[data-intro]").forEach((element) => {
       /*
-        Se permite que los listeners del chasis procesen
-        primero el evento de apertura.
+        En desktop entran todos los elementos de portada.
+        En mobile se respeta la posición visible del elemento.
       */
 
-      window.setTimeout(() => {
-
-        if (dialog.open) {
-          return;
-        }
-
-        if (typeof dialog.showModal === "function") {
-
-          dialog.showModal();
-
-        } else {
-
-          // Respaldo para navegadores sin showModal.
-
-          dialog.setAttribute("open", "");
-
-          const closeButton = dialog.querySelector(
-            "[data-contact-close]"
-          );
-
-          if (closeButton) {
-            closeButton.focus();
-          }
-
-        }
-
-      }, 0);
-
-    }
-
-
-    function closeFallback() {
-
-      window.setTimeout(() => {
-
-        if (!dialog.open) {
-          return;
-        }
-
-        if (typeof dialog.close === "function") {
-
-          dialog.close();
-
-        } else {
-
-          dialog.removeAttribute("open");
-
-          restoreFocus();
-
-        }
-
-      }, 0);
-
-    }
-
-
-    function restoreFocus() {
-
       if (
+        mobileQuery.matches &&
+        !intersectsViewport(element)
+      ) return;
 
-        lastTrigger &&
-        lastTrigger.isConnected &&
-        typeof lastTrigger.focus === "function"
-
-      ) {
-
-        lastTrigger.focus({
-
-          preventScroll: true
-
-        });
-
-      }
-
-    }
-
-
-    /*
-      Delegación de eventos para evitar listeners
-      independientes de apertura por cada CTA.
-    */
-
-    document.addEventListener("click", (event) => {
-
-      if (!(event.target instanceof Element)) {
-        return;
-      }
-
-      const openButton = event.target.closest(
-        "[data-contact-open]"
-      );
-
-      if (openButton) {
-
-        openFallback(openButton);
-
-        return;
-
-      }
-
-      const closeButton = event.target.closest(
-        "[data-contact-close]"
-      );
-
-      if (closeButton && dialog.contains(closeButton)) {
-
-        closeFallback();
-
-      }
-
-    }, true);
-
-
-    /*
-      Cierre al hacer clic fuera del diálogo.
-      No se cierra al seleccionar días u horarios.
-    */
-
-    dialog.addEventListener("click", (event) => {
-
-      if (event.target !== dialog) {
-        return;
-      }
-
-      const bounds = dialog.getBoundingClientRect();
-
-      const outside =
-
-        event.clientX < bounds.left ||
-
-        event.clientX > bounds.right ||
-
-        event.clientY < bounds.top ||
-
-        event.clientY > bounds.bottom;
-
-      if (outside) {
-        closeFallback();
-      }
-
+      markEntered(element);
+      element.classList.add("in");
     });
 
-
-    /*
-      Escape se gestiona de forma nativa en navegadores
-      compatibles con HTMLDialogElement.
-    */
-
-    dialog.addEventListener("close", restoreFocus);
-
-
-    document.addEventListener("keydown", (event) => {
-
-      if (
-
-        event.key === "Escape" &&
-
-        dialog.hasAttribute("open") &&
-
-        typeof dialog.close !== "function"
-
-      ) {
-
-        closeFallback();
-
-      }
-
-    });
-
+    revealVisible({ includeHero: true });
   }
 
+  document.addEventListener(
+    "site:reveal",
+    revealIntro,
+    { once: true }
+  );
 
-  /* =======================================================
-     06 — INICIALIZACIÓN
-     ======================================================= */
+  /* ========================================================
+     INICIALIZACIÓN
+     ======================================================== */
 
-  function init() {
+  measureHero();
+  configureMotion();
+  initNavigationState();
 
-    /*
-      Inicializaciones independientes para que un error
-      de agenda no interrumpa el sistema de reveal.
-    */
+  root.classList.add("motion-initialized");
 
-    try {
-
-      initReveals();
-
-    } catch (error) {
-
-      root.classList.remove("mob-anim");
-
-      console.warn(
-        "VAM: no se pudo inicializar el reveal.",
-        error
-      );
-
-    }
-
-    try {
-
-      initContactDialog();
-
-    } catch (error) {
-
-      console.warn(
-        "VAM: no se pudo inicializar la agenda.",
-        error
-      );
-
-    }
-
+  if (loaderRevealing) {
+    revealVisible({ includeHero: true });
+    revealDestination(getHashTarget());
   }
 
+  function enableScenes() {
+    if (readyForScenes) return;
 
-  /*
-    Se espera a DOMContentLoaded para permitir que
-    chasis.js complete su inicialización previa.
-  */
+    readyForScenes = true;
 
-  if (document.readyState === "complete") {
+    if (!mobileQuery.matches && !reducedQuery.matches) {
+      initDesktopScenes();
+    }
+  }
 
-    init();
-
+  if (root.classList.contains("is-ready")) {
+    enableScenes();
   } else {
-
     document.addEventListener(
-
-      "DOMContentLoaded",
-
-      init,
-
+      "site:ready",
+      enableScenes,
       { once: true }
+    );
+  }
 
+  if (window.KitBase) {
+    KitBase.loadFontsAndMeasure(
+      [
+        "400 18px Arial",
+        "700 48px Arial"
+      ],
+      measureHero
     );
 
+    KitBase.finishLoader(1900);
+  } else if (typeof window.__loaderDone === "function") {
+    setTimeout(window.__loaderDone, 1900);
   }
+
+  let previousWidth = innerWidth;
+  let previousHeight = innerHeight;
+
+  addEventListener(
+    "resize",
+    () => {
+      const widthChanged =
+        Math.abs(innerWidth - previousWidth) > 2;
+
+      const heightChanged =
+        Math.abs(innerHeight - previousHeight) > 80;
+
+      if (!widthChanged && !heightChanged) return;
+
+      previousWidth = innerWidth;
+      previousHeight = innerHeight;
+
+      measureHero();
+
+      /*
+        Una modificación de tamaño dentro del mismo modo
+        no elimina clases de entrada.
+      */
+
+      requestSceneRefresh();
+    },
+    { passive: true }
+  );
+
+  addEventListener(
+    "load",
+    () => {
+      measureHero();
+      revealDestination(getHashTarget());
+      requestSceneRefresh();
+    },
+    { once: true }
+  );
+
+  /*
+    The full CV stays in inert templates until a disclosure opens.
+    This keeps closed details out of the visual tree and gives each
+    newly shown text/photo the same one-pass entry as the page.
+  */
+  $$(".experience-details").forEach((details) => {
+    const template = $(".experience-template", details);
+    const mount = $(".experience-mount", details);
+    if (!template || !mount) return;
+
+    const revealDisclosureContent = () => {
+      if (!details.open) {
+        mount.setAttribute("aria-hidden", "true");
+        $$(".rv", mount).forEach((element) => {
+          element.classList.remove("in");
+        });
+        return;
+      }
+
+      mount.removeAttribute("aria-hidden");
+
+      if (mount.childElementCount) return;
+
+      mount.append(template.content.cloneNode(true));
+      const body = $(".experience-body", mount);
+      if (!body) return;
+
+      const content = $$(".rv", body);
+
+      if (mobileQuery.matches) {
+        content.forEach((element) => {
+          if (mobileObserver) mobileObserver.observe(element);
+          else {
+            markEntered(element);
+            element.classList.add("in");
+          }
+        });
+        return;
+      }
+
+      if (!root.classList.contains("desk-anim")) {
+        content.forEach(markEntered);
+        return;
+      }
+
+      const disclosureWatchers = $$(".watch", body).filter(
+        (watcher) => directTargets(watcher).length
+      );
+
+      requestAnimationFrame(() => {
+        if (!details.open) return;
+        disclosureWatchers.forEach((watcher) => {
+          if (desktopObserver) desktopObserver.observe(watcher);
+          else directTargets(watcher).forEach(markEntered);
+        });
+      });
+    };
+
+    mount.setAttribute("aria-hidden", "true");
+    details.addEventListener("toggle", revealDisclosureContent);
+  });
+
+  /*
+    Fallback de legibilidad si el kit o una dependencia
+    no completara su secuencia de apertura.
+  */
+
+  setTimeout(() => {
+    if (!loaderRevealing) {
+      revealIntro();
+    }
+  }, 5500);
 
 })();

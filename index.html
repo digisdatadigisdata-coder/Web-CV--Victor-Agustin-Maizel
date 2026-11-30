@@ -1,638 +1,314 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es-AR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 
-  <title>Victor Agustin Maizel — Personas, talento y desarrollo</title>
+  <title>Victor Agustin Maizel · Recursos Humanos</title>
 
-  <meta name="description"
-        content="Soy psicólogo y especialista en Recursos Humanos. Acompaño el desarrollo del talento y los procesos de capacitación, empleo y selección.">
+  <meta name="description" content="Soy psicólogo y especialista en Dirección Estratégica en Recursos Humanos. Acompaño a empresas en selección, capacitación y consultoría de RR. HH.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#192e3d">
 
-  <meta name="theme-color" content="#f3f2eb">
+  <link rel="canonical" href="https://victoragustinmaizel.digisdatadevs.com.ar/">
 
-  <meta property="og:type" content="website">
-  <meta property="og:title"
-        content="Victor Agustin Maizel — Personas, talento y desarrollo">
-  <meta property="og:description"
-        content="Trabajo en la intersección entre las personas, el talento y la estrategia organizacional.">
-  <meta property="og:image" content="./foto.jpg">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Victor Agustin Maizel · Recursos Humanos">
+  <meta property="og:description" content="Acompaño a empresas en selección, capacitación y gestión de personas desde mi experiencia en Recursos Humanos.">
+  <meta property="og:url" content="https://victoragustinmaizel.digisdatadevs.com.ar/">
 
-  <link rel="stylesheet" href="./kit-base/chasis.css">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-  <script>
-    if (
-      window.matchMedia("(max-width: 900px)").matches &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-      "IntersectionObserver" in window
-    ) {
-      document.documentElement.classList.add("mob-anim");
-    }
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Victor Agustin Maizel",
+    "jobTitle": "Jefe de Capacitación y Empleo en Genrod",
+    "url": "https://victoragustinmaizel.digisdatadevs.com.ar/",
+    "sameAs": [
+      "https://www.linkedin.com/in/agustinmaizel/"
+    ],
+    "knowsAbout": [
+      "Selección de personal",
+      "Capacitación",
+      "Human Resources",
+      "Employee Relations",
+      "HR Consulting"
+    ]
+  }
   </script>
 
-  <script src="./kit-base/chasis.js" defer></script>
-  <script src="./main.js" defer></script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      d.classList.add('js');
+      if (rm || (location.hash && location.hash !== '#top')) {
+        d.classList.add('is-ready');
+        window.__loaderDone = function () { d.classList.add('is-ready'); };
+        return;
+      }
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      d.classList.add('is-loading');
+      window.__loaderDone = function () {
+        if (d.classList.contains('is-ready') || d.classList.contains('is-leaving')) return;
+        d.classList.add('is-leaving');
+        document.dispatchEvent(new Event('site:reveal'));
+        setTimeout(function () {
+          d.classList.remove('is-loading', 'is-leaving');
+          d.classList.add('is-ready');
+          document.dispatchEvent(new Event('site:ready'));
+        }, 900);
+      };
+      setTimeout(window.__loaderDone, 5000);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+
+      if (
+        !window.IntersectionObserver ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) return;
+
+      if (location.hash && location.hash !== '#top') return;
+
+      root.classList.add(
+        matchMedia('(max-width: 900px)').matches
+          ? 'mob-anim'
+          : 'desk-anim'
+      );
+
+      setTimeout(function () {
+        if (!root.classList.contains('motion-initialized')) {
+          root.classList.remove('mob-anim', 'desk-anim');
+        }
+      }, 5000);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/chasis.css">
+  <link rel="stylesheet" href="/materiales.css">
+  <link rel="stylesheet" href="/style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js" defer></script>
+
+  <script src="/inercia.js" defer></script>
+  <script src="/chasis.js" defer></script>
+  <script src="/movimientos.js" defer></script>
+  <script src="/main.js" defer></script>
+
+  <noscript>
+    <style>
+      .loader {
+        display: none !important;
+      }
+
+      html.is-loading {
+        overflow: auto;
+      }
+    </style>
+  </noscript>
+  <meta property="og:image" content="https://victoragustinmaizel.digisdatadevs.com.ar/og-image.jpg">
+  <meta property="og:image:secure_url" content="https://victoragustinmaizel.digisdatadevs.com.ar/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Victor Agustin Maizel, Jefe de Capacitación y Empleo en Genrod">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://victoragustinmaizel.digisdatadevs.com.ar/og-image.jpg">
 </head>
 
-<body>
+<body id="top">
 
-  <a class="skip-link" href="#contenido">
-    Ir al contenido
-  </a>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
 
-  <!-- NAVEGACIÓN -->
+  <!-- LOADER ORIGINAL DEL KIT -->
 
-  <header class="site-header">
-    <div class="header-inner">
+  <div class="loader" data-exit="up" aria-hidden="true">
+    <div class="loader-card">
 
-      <div class="rv-watch">
-        <a class="wordmark rv" href="#inicio"
-           aria-label="Victor Agustin Maizel, inicio">
-          VAM<span>.</span>
-        </a>
+      <div class="loader-row loader-top">
+        <span>Recursos Humanos</span>
+        <span>Buenos Aires, Argentina</span>
       </div>
 
-      <nav class="main-nav" aria-label="Navegación principal">
+      <i class="loader-rule"></i>
 
-        <div class="rv-watch">
-          <a class="rv" href="#enfoque">Enfoque</a>
-        </div>
+      <div class="loader-art">
+        <svg viewBox="0 0 820 360"
+             xmlns="http://www.w3.org/2000/svg"
+             fill="none"
+             aria-hidden="true">
 
-        <div class="rv-watch">
-          <a class="rv" href="#trayectoria">Trayectoria</a>
-        </div>
+          <g class="loader-folder">
+            <path d="M171 104 H313 L337 79 H617 V303 H171 Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  fill="#ffffff"/>
 
-        <div class="rv-watch">
-          <a class="rv" href="#especialidades">Especialidades</a>
-        </div>
+            <path d="M190 121 H635 V318 H190 Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  fill="#ffffff"/>
 
+            <path d="M216 60 H573 V281 H216 Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  fill="#ffffff"/>
+
+            <path d="M573 91 H661 V124 H573"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  fill="#ffffff"/>
+
+            <path d="M573 137 H676 V170 H573"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  fill="#ffffff"/>
+
+            <path d="M573 183 H645 V216 H573"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  fill="#ffffff"/>
+
+            <path d="M573 229 H665 V262 H573"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  fill="#ffffff"/>
+
+            <path d="M248 95 H303 V160 H248 Z"
+                  stroke="currentColor"/>
+
+            <path d="M326 98 H526
+                     M326 118 H489
+                     M326 138 H511
+                     M248 187 H529
+                     M248 218 H529
+                     M248 249 H529"
+                  stroke="currentColor"
+                  opacity=".55"/>
+
+            <path d="M228 43 V120
+                     C228 136 251 136 251 120
+                     V54
+                     C251 42 236 42 236 54
+                     V111"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"/>
+
+            <path d="M258 198 H289
+                     M258 229 H289
+                     M258 260 H289"
+                  stroke="currentColor"/>
+
+            <path d="M302 198 H488
+                     M302 229 H457
+                     M302 260 H501"
+                  stroke="currentColor"
+                  opacity=".3"/>
+
+            <path d="M140 60 H124 V281 H140
+                     M124 172 H107"
+                  stroke="currentColor"
+                  opacity=".45"/>
+          </g>
+
+        </svg>
+      </div>
+
+      <i class="loader-rule"></i>
+
+      <div class="loader-row loader-bottom">
+        <strong>Victor Agustin Maizel</strong>
+        <span>Psicología · Gestión de personas</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- NAVBAR ORIGINAL DEL KIT -->
+
+  <header class="nav">
+    <div class="shell nav-inner">
+
+      <a class="nav-brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">VAM</span>
+        <span class="brand-name">Victor Agustin Maizel</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Secciones">
+        <a href="#servicios">Servicios</a>
+        <a href="#trayectoria">Trayectoria</a>
+        <a href="#formacion">Formación</a>
       </nav>
 
-      <div class="rv-watch header-action">
-        <button class="button button-small rv"
-                type="button"
-                data-contact-open
-                aria-haspopup="dialog"
-                aria-controls="contact-dialog">
-          Agendá una llamada
-          <span aria-hidden="true">↗</span>
-        </button>
-      </div>
+      <button class="nav-cta open-contact"
+              type="button"
+              data-contact
+              aria-haspopup="dialog"
+              aria-controls="contact-dialog">
+        Agendá una llamada
+      </button>
 
     </div>
   </header>
 
   <main id="contenido">
 
-    <!-- HERO -->
+    <!-- H8: DOS PLANOS PROFESIONALES Y RETRATO CENTRAL -->
 
-    <section class="hero section-shell" id="inicio"
+    <section class="hero scene"
+             id="presentacion"
              aria-labelledby="hero-title">
 
-      <div class="hero-content">
+      <div class="shell hero-stage" data-stage="hero">
 
-        <div class="rv-watch">
-          <p class="eyebrow rv">
-            <span class="status-dot" aria-hidden="true"></span>
-            Buenos Aires, Argentina
-          </p>
-        </div>
+        <div class="hero-left">
 
-        <div class="rv-watch">
-          <p class="hero-name rv">
-            Victor Agustin Maizel
-          </p>
-        </div>
+          <div class="watch">
+            <p class="eyebrow rv" data-intro>
+              Psicología y Recursos Humanos
+            </p>
+          </div>
 
-        <div class="rv-watch">
-          <h1 class="hero-title rv" id="hero-title">
-            Las personas.
-            <br>
-            El talento.
-            <br>
-            <em>El futuro.</em>
+          <h1 id="hero-title" class="hero-name" data-nombre>
+            <span class="watch name-line">
+              <span class="rv" data-intro>Victor Agustin</span>
+            </span>
+            <span class="watch name-line">
+              <span class="rv" data-intro>Maizel</span>
+            </span>
           </h1>
-        </div>
 
-        <div class="rv-watch">
-          <p class="hero-description rv">
-            Soy psicólogo y especialista en Recursos Humanos.
-            Trabajo para conectar el potencial de las personas
-            con los desafíos de las organizaciones.
-          </p>
-        </div>
-
-        <div class="rv-watch">
-          <button class="button button-primary rv"
-                  type="button"
-                  data-contact-open
-                  aria-haspopup="dialog"
-                  aria-controls="contact-dialog">
-            Agendá una llamada
-            <span aria-hidden="true">↗</span>
-          </button>
-        </div>
-
-      </div>
-
-      <div class="hero-visual">
-
-        <div class="photo-watch rv-watch">
-          <figure class="portrait rv">
-
-            <img src="./foto.jpg"
-                 alt="Retrato profesional de Victor Agustin Maizel"
-                 width="800"
-                 height="1000"
-                 fetchpriority="high">
-
-            <div class="portrait-decoration"
-                 aria-hidden="true">
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
-
-          </figure>
-        </div>
-
-        <div class="portrait-caption">
-
-          <div class="rv-watch">
-            <p class="caption-role rv">
-              Jefe de Capacitación y Empleo
-              <br>
-              <strong>Genrod</strong>
+          <div class="watch">
+            <p class="hero-proposition rv" data-intro>
+              Selección, capacitación y consultoría de RR. HH.
             </p>
           </div>
 
-          <div class="rv-watch">
-            <span class="caption-index rv">01 — Perfil</span>
-          </div>
-
-        </div>
-
-      </div>
-
-      <div class="hero-bottom">
-
-        <div class="rv-watch">
-          <p class="micro-text rv">
-            Psicología · RRHH · Consultoría
-          </p>
-        </div>
-
-        <div class="rv-watch">
-          <a class="scroll-link rv" href="#enfoque">
-            Conocé mi enfoque
-            <span aria-hidden="true">↓</span>
-          </a>
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- BANDA CONCEPTUAL -->
-
-    <section class="concept-band"
-             aria-label="Áreas de trabajo">
-
-      <div class="concept-inner section-shell">
-
-        <div class="rv-watch">
-          <span class="rv">Talento</span>
-        </div>
-
-        <span class="concept-symbol" aria-hidden="true">✳</span>
-
-        <div class="rv-watch">
-          <span class="rv">Aprendizaje</span>
-        </div>
-
-        <span class="concept-symbol" aria-hidden="true">✳</span>
-
-        <div class="rv-watch">
-          <span class="rv">Desarrollo</span>
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- ENFOQUE -->
-
-    <section class="approach section-shell section-spacing"
-             id="enfoque"
-             aria-labelledby="approach-title">
-
-      <div class="section-label rv-watch">
-        <p class="eyebrow rv">
-          <span class="section-number">01 /</span>
-          Mi enfoque
-        </p>
-      </div>
-
-      <div class="approach-main">
-
-        <div class="rv-watch">
-          <h2 class="display-title rv" id="approach-title">
-            Entender a las personas.
-            <em>Transformar el trabajo.</em>
-          </h2>
-        </div>
-
-        <div class="approach-copy">
-
-          <div class="rv-watch">
-            <p class="body-large rv">
-              Integro mi formación en psicología con una mirada
-              estratégica de Recursos Humanos para acompañar
-              procesos de desarrollo individual y organizacional.
+          <div class="watch">
+            <p class="hero-copy rv" data-intro>
+              Soy psicólogo y especialista en Dirección Estratégica
+              en Recursos Humanos. Acompaño a empresas en la gestión
+              y el desarrollo de sus equipos.
             </p>
           </div>
 
-          <div class="rv-watch">
-            <p class="body-copy rv">
-              Me interesa comprender qué necesitan las personas
-              para crecer, aprender y aportar valor dentro de
-              contextos laborales que evolucionan constantemente.
-              Desde esa perspectiva, trabajo en capacitación,
-              empleo, selección y consultoría.
-            </p>
-          </div>
-
-        </div>
-
-        <div class="principle-grid">
-
-          <article class="principle">
-
-            <div class="rv-watch">
-              <span class="principle-number rv">01.</span>
-            </div>
-
-            <div class="rv-watch">
-              <h3 class="rv">Escuchar</h3>
-            </div>
-
-            <div class="rv-watch">
-              <p class="rv">
-                Comprendo las necesidades antes de definir
-                una intervención.
-              </p>
-            </div>
-
-          </article>
-
-          <article class="principle">
-
-            <div class="rv-watch">
-              <span class="principle-number rv">02.</span>
-            </div>
-
-            <div class="rv-watch">
-              <h3 class="rv">Conectar</h3>
-            </div>
-
-            <div class="rv-watch">
-              <p class="rv">
-                Vinculo las capacidades de las personas
-                con los objetivos del negocio.
-              </p>
-            </div>
-
-          </article>
-
-          <article class="principle">
-
-            <div class="rv-watch">
-              <span class="principle-number rv">03.</span>
-            </div>
-
-            <div class="rv-watch">
-              <h3 class="rv">Desarrollar</h3>
-            </div>
-
-            <div class="rv-watch">
-              <p class="rv">
-                Promuevo el aprendizaje como herramienta
-                de evolución profesional.
-              </p>
-            </div>
-
-          </article>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- ESPECIALIDADES -->
-
-    <section class="expertise" id="especialidades"
-             aria-labelledby="expertise-title">
-
-      <div class="section-shell section-spacing">
-
-        <div class="rv-watch">
-          <p class="eyebrow rv">
-            <span class="section-number">02 /</span>
-            Mis especialidades
-          </p>
-        </div>
-
-        <div class="expertise-heading">
-
-          <div class="rv-watch">
-            <h2 class="display-title rv" id="expertise-title">
-              Donde las personas
-              <em>hacen la diferencia.</em>
-            </h2>
-          </div>
-
-          <div class="rv-watch">
-            <p class="expertise-intro rv">
-              Acompaño desafíos de Recursos Humanos
-              desde una perspectiva integral, humana
-              y orientada al negocio.
-            </p>
-          </div>
-
-        </div>
-
-        <div class="expertise-list">
-
-          <article class="service-row">
-
-            <div class="rv-watch">
-              <span class="service-index rv">01</span>
-            </div>
-
-            <div class="rv-watch">
-              <h3 class="rv">Capacitación y desarrollo</h3>
-            </div>
-
-            <div class="rv-watch">
-              <p class="rv">
-                Trabajo en procesos de aprendizaje que buscan
-                fortalecer competencias y acompañar las
-                necesidades de las organizaciones.
-              </p>
-            </div>
-
-            <span class="service-arrow" aria-hidden="true">↗</span>
-
-          </article>
-
-          <article class="service-row">
-
-            <div class="rv-watch">
-              <span class="service-index rv">02</span>
-            </div>
-
-            <div class="rv-watch">
-              <h3 class="rv">Empleo y selección de talento</h3>
-            </div>
-
-            <div class="rv-watch">
-              <p class="rv">
-                Conecto perfiles, capacidades y oportunidades
-                laborales con una mirada centrada en las
-                personas y el contexto organizacional.
-              </p>
-            </div>
-
-            <span class="service-arrow" aria-hidden="true">↗</span>
-
-          </article>
-
-          <article class="service-row">
-
-            <div class="rv-watch">
-              <span class="service-index rv">03</span>
-            </div>
-
-            <div class="rv-watch">
-              <h3 class="rv">Consultoría de RRHH</h3>
-            </div>
-
-            <div class="rv-watch">
-              <p class="rv">
-                Asesoro en desafíos vinculados con la gestión
-                del talento y el desarrollo de procesos
-                de Recursos Humanos.
-              </p>
-            </div>
-
-            <span class="service-arrow" aria-hidden="true">↗</span>
-
-          </article>
-
-          <article class="service-row">
-
-            <div class="rv-watch">
-              <span class="service-index rv">04</span>
-            </div>
-
-            <div class="rv-watch">
-              <h3 class="rv">Psicología aplicada al trabajo</h3>
-            </div>
-
-            <div class="rv-watch">
-              <p class="rv">
-                Incorporo herramientas de la psicología
-                para comprender el comportamiento humano
-                en los entornos laborales.
-              </p>
-            </div>
-
-            <span class="service-arrow" aria-hidden="true">↗</span>
-
-          </article>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- TRAYECTORIA -->
-
-    <section class="career section-shell section-spacing"
-             id="trayectoria"
-             aria-labelledby="career-title">
-
-      <div class="rv-watch">
-        <p class="eyebrow rv">
-          <span class="section-number">03 /</span>
-          Mi trayectoria
-        </p>
-      </div>
-
-      <div class="career-grid">
-
-        <div class="career-heading">
-
-          <div class="rv-watch">
-            <h2 class="display-title rv" id="career-title">
-              Una mirada humana.
-              <em>Una visión estratégica.</em>
-            </h2>
-          </div>
-
-          <div class="rv-watch">
-            <p class="body-copy rv">
-              A lo largo de mi recorrido profesional, orienté
-              mi desarrollo hacia la gestión de personas,
-              el talento y el aprendizaje en contextos
-              industriales y corporativos.
-            </p>
-          </div>
-
-          <div class="career-graphic" aria-hidden="true">
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-            <div class="orbit orbit-three"></div>
-            <div class="orbit-center"></div>
-          </div>
-
-        </div>
-
-        <div class="career-timeline">
-
-          <article class="timeline-item">
-
-            <div class="rv-watch">
-              <p class="timeline-label rv">
-                <span class="status-dot" aria-hidden="true"></span>
-                Actualidad
-              </p>
-            </div>
-
-            <div class="rv-watch">
-              <h3 class="rv">Genrod</h3>
-            </div>
-
-            <div class="rv-watch">
-              <p class="timeline-role rv">
-                Jefe de Capacitación y Empleo
-              </p>
-            </div>
-
-            <div class="rv-watch">
-              <p class="body-copy rv">
-                Actualmente lidero el área de Capacitación
-                y Empleo, desde donde trabajo en los desafíos
-                del talento y el aprendizaje dentro
-                de un entorno industrial.
-              </p>
-            </div>
-
-          </article>
-
-          <article class="timeline-item">
-
-            <div class="rv-watch">
-              <p class="timeline-label rv">
-                Recorrido profesional
-              </p>
-            </div>
-
-            <div class="rv-watch">
-              <h3 class="rv">Recursos Humanos</h3>
-            </div>
-
-            <div class="rv-watch">
-              <p class="timeline-role rv">
-                Talento · Capacitación · Consultoría
-              </p>
-            </div>
-
-            <div class="rv-watch">
-              <p class="body-copy rv">
-                Desarrollé mi recorrido en Recursos Humanos
-                con foco en el empleo, la selección de talento
-                y el desarrollo de las personas en las
-                organizaciones.
-              </p>
-            </div>
-
-          </article>
-
-          <article class="timeline-item">
-
-            <div class="rv-watch">
-              <p class="timeline-label rv">Formación</p>
-            </div>
-
-            <div class="rv-watch">
-              <h3 class="rv">Universidad de San Andrés</h3>
-            </div>
-
-            <div class="rv-watch">
-              <p class="timeline-role rv">
-                Psicología / Recursos Humanos
-              </p>
-            </div>
-
-            <div class="rv-watch">
-              <p class="body-copy rv">
-                Orienté mi formación hacia la comprensión
-                de las personas y su relación con
-                los entornos organizacionales.
-              </p>
-            </div>
-
-          </article>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- CONTACTO -->
-
-    <section class="contact-section"
-             aria-labelledby="contact-title">
-
-      <div class="contact-inner section-shell">
-
-        <div class="rv-watch">
-          <p class="eyebrow rv">
-            <span class="section-number">04 /</span>
-            Conversaciones que construyen
-          </p>
-        </div>
-
-        <div class="rv-watch">
-          <h2 class="contact-title rv" id="contact-title">
-            Todo desarrollo
-            <br>
-            empieza con
-            <br>
-            <em>una conversación.</em>
-          </h2>
-        </div>
-
-        <div class="contact-bottom">
-
-          <div class="rv-watch">
-            <p class="rv">
-              Me interesa conocer nuevos desafíos,
-              compartir perspectivas y explorar oportunidades
-              para desarrollar el talento.
-            </p>
-          </div>
-
-          <div class="rv-watch">
-            <button class="button button-dark rv"
+          <div class="watch">
+            <button class="primary-action rv"
+                    data-intro
                     type="button"
-                    data-contact-open
+                    data-contact
                     aria-haspopup="dialog"
                     aria-controls="contact-dialog">
               Agendá una llamada
@@ -642,124 +318,1683 @@
 
         </div>
 
-        <div class="contact-decoration"
-             aria-hidden="true">✳</div>
+        <div class="hero-right">
+
+          <div class="hero-image-slot">
+            <div class="hero-photo-plane">
+              <figure class="watch">
+                <img class="hero-work-photo rv"
+                     data-intro
+                     src="/img/01-seleccion.jpg"
+                     alt="Carpeta ciruela con hojas de trabajo y una presilla metálica sobre una mesa"
+                     width="1536"
+                     height="1024"
+                     loading="eager"
+                     fetchpriority="high">
+              </figure>
+            </div>
+
+            <div class="hero-separator" aria-hidden="true"></div>
+          </div>
+
+          <div class="identity-position">
+
+            <div class="identity-card mat-hoja mat-hoja--alta">
+
+              <span class="identity-hole" aria-hidden="true"></span>
+              <span class="identity-clip mat-clip"
+                    aria-hidden="true"></span>
+
+              <div class="watch">
+                <p class="identity-label rv" data-intro>
+                  Mi perfil profesional
+                </p>
+              </div>
+
+              <div class="identity-main">
+
+                <figure class="portrait-figure">
+                  <div class="watch portrait-slot">
+                    <img class="portrait rv"
+                         data-intro
+                         src="/foto.jpg"
+                         alt="Retrato de Victor Agustin Maizel"
+                         width="100"
+                         height="100"
+                         loading="eager">
+                  </div>
+
+                  <figcaption class="watch">
+                    <span class="rv" data-intro>
+                      Buenos Aires, Argentina
+                    </span>
+                  </figcaption>
+                </figure>
+
+                <div class="identity-info">
+
+                  <div class="watch">
+                    <p class="identity-role rv" data-intro>
+                      Soy Jefe de Capacitación y Empleo en Genrod.
+                    </p>
+                  </div>
+
+                  <div class="watch">
+                    <p class="identity-education rv" data-intro>
+                      Egresé de Psicología en la Universidad Nacional
+                      de Tucumán.
+                    </p>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="identity-fields">
+
+                <div class="watch">
+                  <span class="rv" data-intro>Selección</span>
+                </div>
+
+                <div class="watch">
+                  <span class="rv" data-intro>Capacitación</span>
+                </div>
+
+                <div class="watch">
+                  <span class="rv" data-intro>Gestión</span>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="watch hero-caption">
+            <p class="mat-pie rv" data-intro>
+              Mi enfoque: las dimensiones soft y hard de RR. HH.
+            </p>
+          </div>
+
+        </div>
+
+        <span class="hero-edge" aria-hidden="true"></span>
 
       </div>
 
     </section>
 
-  </main>
+    <!-- OFERTA PROFESIONAL -->
 
-  <!-- FOOTER: SIEMPRE VISIBLE -->
+    <section id="servicios"
+             class="scene services"
+             aria-labelledby="services-title">
 
-  <footer class="site-footer">
+      <div class="shell">
 
-    <div class="footer-inner section-shell">
+        <div class="services-introduction">
 
-      <div class="footer-identity">
+          <div class="watch">
+            <p class="eyebrow rv">Cómo puedo acompañarte</p>
+          </div>
 
-        <a class="wordmark rv" href="#inicio"
-           aria-label="Volver al inicio">
-          VAM<span>.</span>
-        </a>
+          <h2 id="services-title" class="section-title">
+            <span class="watch title-line">
+              <span class="rv">Trabajo con personas.</span>
+            </span>
+            <span class="watch title-line">
+              <span class="rv">Y con organizaciones.</span>
+            </span>
+          </h2>
 
-        <p class="rv">
-          Victor Agustin Maizel
-          <br>
-          Psicología &amp; Recursos Humanos
-        </p>
+          <div class="watch">
+            <p class="section-lead rv">
+              Soy socio-titular de SYNERGIUM ARGENTINA y me desempeño
+              en la Gerencia General de RR. HH. de la consultora.
+              Mi enfoque reúne la gestión de personas, el desarrollo
+              organizacional y la administración de Recursos Humanos.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="service-workbench">
+
+          <div class="service-binding" aria-hidden="true"></div>
+
+          <article class="service-entry">
+            <div class="watch">
+              <span class="service-tab rv">Selección</span>
+            </div>
+
+            <div class="watch">
+              <h3 class="rv">Incorporación de personal</h3>
+            </div>
+
+            <div class="watch">
+              <p class="rv">
+                Acompaño los procesos de selección, desde la definición
+                de perfiles y la descripción de puestos hasta las
+                entrevistas, los informes y las incorporaciones.
+              </p>
+            </div>
+          </article>
+
+          <article class="service-entry service-entry-middle">
+
+            <div class="watch">
+              <span class="service-tab rv">Capacitación</span>
+            </div>
+
+            <div class="watch">
+              <h3 class="rv">Desarrollo de competencias</h3>
+            </div>
+
+            <div class="watch">
+              <p class="rv">
+                Trabajo en la identificación de necesidades de
+                capacitación, la planificación de acciones formativas
+                y el desarrollo de las competencias laborales.
+              </p>
+            </div>
+
+          </article>
+
+          <article class="service-entry">
+
+            <div class="watch">
+              <span class="service-tab rv">Consultoría</span>
+            </div>
+
+            <div class="watch">
+              <h3 class="rv">Gestión integral de RR. HH.</h3>
+            </div>
+
+            <div class="watch">
+              <p class="rv">
+                Asesoro en políticas de Recursos Humanos, relaciones
+                laborales, gestión administrativa del personal, clima
+                organizacional y evaluación de desempeño.
+              </p>
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MOMENTO FIRMA: LEGAJO DE CUATRO ETAPAS -->
+
+    <section class="scene dossier-section"
+             id="enfoque"
+             aria-labelledby="dossier-title">
+
+      <div class="shell dossier-stage" data-stage="dossier">
+
+        <header class="dossier-heading">
+
+          <div class="watch">
+            <p class="eyebrow rv">Mi recorrido aplicado al trabajo</p>
+          </div>
+
+          <h2 class="section-title" id="dossier-title">
+            <span class="watch title-line">
+              <span class="rv">Mi legajo</span>
+            </span>
+            <span class="watch title-line">
+              <span class="rv">profesional.</span>
+            </span>
+          </h2>
+
+          <div class="watch">
+            <p class="rv dossier-description">
+              Cuatro dimensiones de mi experiencia en Recursos Humanos.
+            </p>
+          </div>
+
+        </header>
+
+        <div class="dossier-desk">
+
+          <div class="dossier-folder mat-hoja mat-hoja--alta">
+
+            <div class="dossier-spine" aria-hidden="true">
+              <span class="dossier-cursor"></span>
+            </div>
+
+            <ol class="dossier-index">
+
+              <li class="dossier-row">
+
+                <div class="dossier-tab-slot">
+                  <span class="dossier-slip slip-first"
+                        aria-hidden="true"></span>
+
+                  <div class="watch">
+                    <span class="dossier-tab-label rv">
+                      Selección
+                    </span>
+                  </div>
+                </div>
+
+                <div class="dossier-row-copy">
+                  <div class="watch">
+                    <h3 class="rv">CN CORRESNOA · 2004–2005</h3>
+                  </div>
+                  <div class="watch">
+                    <p class="rv">
+                      Realicé entrevistas, informes, descripciones
+                      de perfiles e incorporaciones.
+                    </p>
+                  </div>
+                </div>
+
+              </li>
+
+              <li class="dossier-row">
+
+                <div class="dossier-tab-slot">
+                  <span class="dossier-slip"
+                        aria-hidden="true"></span>
+
+                  <div class="watch">
+                    <span class="dossier-tab-label rv">
+                      Capacitación
+                    </span>
+                  </div>
+                </div>
+
+                <div class="dossier-row-copy">
+                  <div class="watch">
+                    <h3 class="rv">Bolsapel · 2017–2022</h3>
+                  </div>
+                  <div class="watch">
+                    <p class="rv">
+                      Trabajé en planes de capacitación y desarrollo
+                      de Recursos Humanos.
+                    </p>
+                  </div>
+                </div>
+
+              </li>
+
+              <li class="dossier-row">
+
+                <div class="dossier-tab-slot">
+                  <span class="dossier-slip"
+                        aria-hidden="true"></span>
+
+                  <div class="watch">
+                    <span class="dossier-tab-label rv">Gestión</span>
+                  </div>
+                </div>
+
+                <div class="dossier-row-copy">
+                  <div class="watch">
+                    <h3 class="rv">Migraciones · 2021–2023</h3>
+                  </div>
+                  <div class="watch">
+                    <p class="rv">
+                      Gestioné movimientos de personal y asesoré
+                      en su administración.
+                    </p>
+                  </div>
+                </div>
+
+              </li>
+
+              <li class="dossier-row">
+
+                <div class="dossier-tab-slot">
+                  <span class="dossier-slip"
+                        aria-hidden="true"></span>
+
+                  <div class="watch">
+                    <span class="dossier-tab-label rv">
+                      Trayectoria
+                    </span>
+                  </div>
+                </div>
+
+                <div class="dossier-row-copy">
+                  <div class="watch">
+                    <h3 class="rv">Genrod · Desde enero de 2023</h3>
+                  </div>
+                  <div class="watch">
+                    <p class="rv">
+                      Soy Jefe de Capacitación y Empleo.
+                    </p>
+                  </div>
+                </div>
+
+              </li>
+
+            </ol>
+
+          </div>
+
+          <aside class="dossier-side">
+
+            <div class="training-photo-plane">
+              <figure class="training-figure">
+
+                <div class="watch">
+                  <img class="rv"
+                       src="/img/02-capacitacion.jpg"
+                       alt="Cuaderno abierto de hojas rayadas y bolígrafo sobre una mesa de trabajo"
+                       width="344"
+                       height="177"
+                       loading="lazy">
+                </div>
+
+                <figcaption class="watch">
+                  <span class="mat-pie rv">
+                    Planificación y capacitación
+                  </span>
+                </figcaption>
+
+              </figure>
+            </div>
+
+            <div class="dossier-note mat-hoja">
+
+              <div class="watch">
+                <p class="note-label rv">Mi enfoque generalista</p>
+              </div>
+
+              <div class="watch">
+                <p class="rv">
+                  Desde fines de 2003 trabajé de manera independiente
+                  para empresas, principalmente en selección y
+                  capacitación de personal.
+                </p>
+              </div>
+
+              <div class="watch">
+                <p class="rv">
+                  Durante más de ocho años desarrollé un perfil
+                  generalista, combinando las áreas soft y hard de RR. HH.
+                </p>
+              </div>
+
+            </div>
+
+          </aside>
+
+        </div>
 
       </div>
 
-      <p class="footer-location rv">
-        Buenos Aires, Argentina
-      </p>
+    </section>
 
-      <a class="footer-top rv" href="#inicio">
-        Volver arriba
-        <span aria-hidden="true">↑</span>
-      </a>
+    <!-- EXPEDIENTE PROFESIONAL COMPLETO -->
+
+    <section id="trayectoria"
+             class="scene career"
+             aria-labelledby="career-title">
+
+      <div class="shell">
+
+        <header class="career-heading">
+
+          <div class="watch">
+            <p class="eyebrow rv">Mi experiencia profesional</p>
+          </div>
+
+          <h2 id="career-title" class="section-title">
+            <span class="watch title-line">
+              <span class="rv">Mi trayectoria.</span>
+            </span>
+          </h2>
+
+          <div class="watch">
+            <p class="section-lead rv">
+              Recorrí distintos ámbitos de trabajo: organizaciones
+              sociales, salud, servicios, industria y administración
+              pública. Consolidé mi desarrollo profesional en
+              Recursos Humanos.
+            </p>
+          </div>
+
+        </header>
+
+        <div class="career-register">
+
+          <div class="register-head">
+
+            <div class="watch">
+              <p class="register-name rv">
+                Archivo de experiencia profesional
+              </p>
+            </div>
+
+            <div class="watch">
+              <p class="register-count rv">
+                12 experiencias
+              </p>
+            </div>
+
+          </div>
+
+          <!-- 01 GENROD -->
+
+          <article class="experience current-experience">
+
+            <div class="watch experience-period">
+              <span class="rv">
+                Enero de 2023 – actualidad
+              </span>
+            </div>
+
+            <div class="experience-main">
+
+              <div class="watch">
+                <h3 class="rv">Genrod</h3>
+              </div>
+
+              <div class="watch">
+                <p class="experience-role rv">
+                  Jefe de Capacitación y Empleo
+                </p>
+              </div>
+
+            </div>
+
+          </article>
+
+          <!-- 02 ONBOARDED ADMISSIONS -->
+
+          <article class="experience current-experience">
+
+            <div class="watch experience-period">
+              <span class="rv">
+                Marzo de 2024 – actualidad
+              </span>
+            </div>
+
+            <div class="experience-main">
+
+              <div class="watch">
+                <h3 class="rv">Onboarded Admissions</h3>
+              </div>
+
+              <div class="watch">
+                <p class="experience-role rv">Consultor</p>
+              </div>
+
+            </div>
+
+          </article>
+
+          <!-- 03 DIRECCIÓN NACIONAL DE MIGRACIONES -->
+
+          <article class="experience">
+
+            <div class="watch experience-period">
+              <span class="rv">
+                Diciembre de 2021 – enero de 2023
+              </span>
+            </div>
+
+            <div class="experience-main">
+
+              <div class="watch">
+                <h3 class="rv">Dirección Nacional de Migraciones</h3>
+              </div>
+
+              <div class="watch">
+                <p class="experience-role rv">Jefe de Personal</p>
+              </div>
+
+              <details class="experience-details">
+
+                <summary class="watch">
+                  <span class="rv">Mis responsabilidades</span>
+                </summary>
+
+                <template class="experience-template"><div class="experience-body">
+
+                  <div class="watch">
+                    <p class="location rv">Argentina</p>
+                  </div>
+
+                  <ul class="responsibilities">
+
+                    <li class="watch">
+                      <span class="rv">
+                        Gestioné las adscripciones y designaciones
+                        de personal, cumplimentando los requisitos de
+                        los organismos rectores en la materia.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Gestioné los movimientos de personal dentro
+                        y fuera del organismo: transferencias,
+                        traslados, adscripciones, destinos y comisiones
+                        de servicios.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Gestioné los actos administrativos relacionados
+                        con el personal del organismo: asignación de
+                        funciones, delegaciones de firma, rescisiones,
+                        renuncias, adicionales, situación de revista y
+                        desarrollo de carrera.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Asesoré sobre consultas técnicas planteadas por
+                        el personal y realicé las derivaciones
+                        correspondientes. Asesoré en materia de
+                        gestión administrativa del personal.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Propuse nuevas metodologías y herramientas
+                        de gestión que contribuyeron a la planificación
+                        estratégica del personal para la actualización
+                        y el mejoramiento de las competencias laborales
+                        del área.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Asesoré en la planificación de las acciones
+                        relacionadas con las metas y los objetivos
+                        establecidos para la Unidad Organizativa.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Compartí conocimientos y experiencia con mi
+                        equipo de trabajo, promoviendo que todos sus
+                        integrantes estuvieran en condiciones de
+                        resolver situaciones complejas.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Asesoré técnicamente en los temas relevantes
+                        del área y desempeñé funciones de capacitación
+                        para el personal del organismo.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Colaboré con el equipo de trabajo y el área de
+                        competencia en la ejecución de tareas afines.
+                      </span>
+                    </li>
+
+                  </ul>
+
+                </div></template><div class="experience-mount" aria-hidden="true"></div>
+              </details>
+            </div>
+          </article>
+
+          <!-- 04 BOLSAPEL -->
+
+          <article class="experience">
+
+            <div class="watch experience-period">
+              <span class="rv">
+                Noviembre de 2017 – enero de 2022
+              </span>
+            </div>
+
+            <div class="experience-main">
+
+              <div class="watch">
+                <h3 class="rv">Bolsapel SAICIFyA</h3>
+              </div>
+
+              <div class="watch">
+                <p class="experience-role rv">Jefe de RRHH</p>
+              </div>
+
+              <details class="experience-details">
+
+                <summary class="watch">
+                  <span class="rv">Mis responsabilidades</span>
+                </summary>
+
+                <template class="experience-template"><div class="experience-body">
+                  <ul class="responsibilities">
+
+                    <li class="watch">
+                      <span class="rv">
+                        Realicé la selección de personal e implementé
+                        políticas de Recursos Humanos.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Trabajé en el desarrollo de RR. HH., las
+                        pasantías y el plan de capacitación.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Gestioné la relación con el sindicato y
+                        participé en la comisión mixta.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Recibí consultas relacionadas con la liquidación
+                        de sueldos e intervine en la resolución
+                        de conflictos.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Trabajé en la descripción de puestos, las
+                        encuestas de clima y la evaluación de desempeño.
+                      </span>
+                    </li>
+
+                  </ul>
+                </div></template><div class="experience-mount" aria-hidden="true"></div>
+
+              </details>
+
+            </div>
+          </article>
+
+          <!-- 05 CROM -->
+
+          <article class="experience">
+
+            <div class="watch experience-period">
+              <span class="rv">
+                Diciembre de 2013 – junio de 2017
+              </span>
+            </div>
+
+            <div class="experience-main">
+
+              <div class="watch">
+                <h3 class="rv">Crom SRL</h3>
+              </div>
+
+              <div class="watch">
+                <p class="experience-role rv">
+                  Jefe de Recursos Humanos
+                </p>
+              </div>
+
+              <details class="experience-details">
+
+                <summary class="watch">
+                  <span class="rv">Mis responsabilidades</span>
+                </summary>
+
+                <template class="experience-template"><div class="experience-body">
+
+                  <div class="watch">
+                    <p class="location rv">
+                      Recursos Humanos · Industria del plástico
+                    </p>
+                  </div>
+
+                  <ul class="responsibilities">
+
+                    <li class="watch">
+                      <span class="rv">
+                        Realicé la administración y selección de
+                        personal, así como la descripción de puestos.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Implementé políticas de RR. HH. y desarrollé
+                        tareas de capacitación.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Realicé la liquidación de sueldos y controlé
+                        las tareas administrativas.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Trabajé en la implementación de normas ISO 9001.
+                      </span>
+                    </li>
+
+                  </ul>
+
+                </div></template><div class="experience-mount" aria-hidden="true"></div>
+              </details>
+            </div>
+          </article>
+
+          <!-- 06 EL GALGO -->
+
+          <article class="experience">
+
+            <div class="watch experience-period">
+              <span class="rv">
+                Noviembre de 2012 – noviembre de 2013
+              </span>
+            </div>
+
+            <div class="experience-main">
+
+              <div class="watch">
+                <h3 class="rv">El Galgo S.A.</h3>
+              </div>
+
+              <div class="watch">
+                <p class="experience-role rv">Desarrollo de RRHH</p>
+              </div>
+
+              <details class="experience-details">
+
+                <summary class="watch">
+                  <span class="rv">Mis responsabilidades</span>
+                </summary>
+
+                <template class="experience-template"><div class="experience-body">
+
+                  <div class="watch">
+                    <p class="location rv">
+                      Ramos Mejía, Buenos Aires
+                    </p>
+                  </div>
+
+                  <ul class="responsibilities">
+
+                    <li class="watch">
+                      <span class="rv">
+                        Realicé la selección de personal e implementé
+                        políticas de RR. HH.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Trabajé en el desarrollo de Recursos Humanos
+                        y en las pasantías.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Detecté necesidades de capacitación, realicé
+                        descripciones de puestos y trabajé en
+                        encuestas de clima.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Colaboré en la liquidación de sueldos y recibí
+                        consultas relacionadas con ella.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Intervine en la resolución de conflictos y
+                        realicé tareas administrativas de RR. HH.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Realicé el seguimiento del ausentismo y los
+                        accidentes, procurando su disminución.
+                      </span>
+                    </li>
+
+                  </ul>
+
+                </div></template><div class="experience-mount" aria-hidden="true"></div>
+              </details>
+            </div>
+          </article>
+
+          <!-- 07 GROUP TECHNOLOGIES DEL SUR -->
+
+          <article class="experience">
+
+            <div class="watch experience-period">
+              <span class="rv">
+                Diciembre de 2007 – noviembre de 2012
+              </span>
+            </div>
+
+            <div class="experience-main">
+
+              <div class="watch">
+                <h3 class="rv">Group Technologies del Sur SA</h3>
+              </div>
+
+              <div class="watch">
+                <p class="experience-role rv">Jefe de RRHH</p>
+              </div>
+
+              <details class="experience-details">
+
+                <summary class="watch">
+                  <span class="rv">Mis responsabilidades</span>
+                </summary>
+
+                <template class="experience-template"><div class="experience-body">
+
+                  <div class="watch">
+                    <p class="location rv">
+                      La Plata, Argentina · Industrias del plástico
+                      y la construcción
+                    </p>
+                  </div>
+
+                  <ul class="responsibilities">
+
+                    <li class="watch">
+                      <span class="rv">
+                        Administré personal y fui responsable de
+                        realizar el proceso completo de selección.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Realicé descripciones de puestos e implementé
+                        políticas de Recursos Humanos.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Gestioné las relaciones con sindicatos y
+                        trabajé con los convenios del plástico y
+                        de la construcción.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Realicé tareas de capacitación y liquidación
+                        de sueldos.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Controlé las tareas administrativas y tuve
+                        personal a cargo.
+                      </span>
+                    </li>
+
+                  </ul>
+
+                </div></template><div class="experience-mount" aria-hidden="true"></div>
+              </details>
+            </div>
+          </article>
+
+          <!-- 08 DI GIUSTO -->
+
+          <article class="experience">
+
+            <div class="watch experience-period">
+              <span class="rv">
+                Mayo de 2005 – noviembre de 2007
+              </span>
+            </div>
+
+            <div class="experience-main">
+
+              <div class="watch">
+                <h3 class="rv">DI GIUSTO &amp; ASOCIADOS</h3>
+              </div>
+
+              <div class="watch">
+                <p class="experience-role rv">Analista de RRHH</p>
+              </div>
+
+              <details class="experience-details">
+
+                <summary class="watch">
+                  <span class="rv">Mis responsabilidades</span>
+                </summary>
+
+                <template class="experience-template"><div class="experience-body">
+
+                  <div class="watch">
+                    <p class="location rv">Capital Federal</p>
+                  </div>
+
+                  <ul class="responsibilities">
+
+                    <li class="watch">
+                      <span class="rv">
+                        Estuve a cargo de la selección de personal,
+                        realicé entrevistas, informes y descripciones
+                        de perfiles.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Atendí al cliente interno y externo.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Promoví tareas de comunicación interna y
+                        supervisé el área de administración.
+                      </span>
+                    </li>
+
+                  </ul>
+
+                </div></template><div class="experience-mount" aria-hidden="true"></div>
+              </details>
+            </div>
+          </article>
+
+          <!-- 09 CN CORRESNOA -->
+
+          <article class="experience">
+
+            <div class="watch experience-period">
+              <span class="rv">
+                Marzo de 2004 – marzo de 2005
+              </span>
+            </div>
+
+            <div class="experience-main">
+
+              <div class="watch">
+                <h3 class="rv">CN CORRESNOA (Correo Privado)</h3>
+              </div>
+
+              <div class="watch">
+                <p class="experience-role rv">
+                  Psicólogo Joven Profesional
+                </p>
+              </div>
+
+              <details class="experience-details">
+
+                <summary class="watch">
+                  <span class="rv">Mis responsabilidades</span>
+                </summary>
+
+                <template class="experience-template"><div class="experience-body">
+
+                  <div class="watch">
+                    <p class="location rv">
+                      San Miguel de Tucumán · Recursos Humanos
+                      en la industria del correo
+                    </p>
+                  </div>
+
+                  <ul class="responsibilities">
+
+                    <li class="watch">
+                      <span class="rv">
+                        Realicé tareas de selección de personal y
+                        capacitación.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Realicé entrevistas, informes, descripciones
+                        de perfiles e incorporaciones.
+                      </span>
+                    </li>
+
+                  </ul>
+
+                </div></template><div class="experience-mount" aria-hidden="true"></div>
+              </details>
+            </div>
+          </article>
+
+          <!-- 10 ASOCIACIÓN CIVIL ARIADNA -->
+
+          <article class="experience">
+
+            <div class="watch experience-period">
+              <span class="rv">
+                Noviembre de 2003 – marzo de 2005
+              </span>
+            </div>
+
+            <div class="experience-main">
+
+              <div class="watch">
+                <h3 class="rv">Asociación Civil Ariadna</h3>
+              </div>
+
+              <div class="watch">
+                <p class="experience-role rv">Psicólogo Pasante</p>
+              </div>
+
+              <details class="experience-details">
+
+                <summary class="watch">
+                  <span class="rv">Mis responsabilidades</span>
+                </summary>
+
+                <template class="experience-template"><div class="experience-body">
+
+                  <div class="watch">
+                    <p class="location rv">
+                      San Miguel de Tucumán · Salud en organizaciones
+                      no gubernamentales
+                    </p>
+                  </div>
+
+                  <ul class="responsibilities">
+
+                    <li class="watch">
+                      <span class="rv">
+                        Participé en la realización del proyecto
+                        SUYAY, destinado a la prevención de VIH/SIDA
+                        y del uso indebido de drogas.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Formé parte del equipo técnico que operaba en
+                        la ciudad de San Miguel de Tucumán.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Coordiné el equipo de voluntarios.
+                      </span>
+                    </li>
+
+                  </ul>
+
+                </div></template><div class="experience-mount" aria-hidden="true"></div>
+              </details>
+            </div>
+          </article>
+
+          <!-- 11 CAPS EL BOSQUE -->
+
+          <article class="experience">
+
+            <div class="watch experience-period">
+              <span class="rv">
+                Mayo de 2003 – marzo de 2005
+              </span>
+            </div>
+
+            <div class="experience-main">
+
+              <div class="watch">
+                <h3 class="rv">CAPS EL BOSQUE</h3>
+              </div>
+
+              <div class="watch">
+                <p class="experience-role rv">
+                  Psicólogo Joven Profesional
+                </p>
+              </div>
+
+              <details class="experience-details">
+
+                <summary class="watch">
+                  <span class="rv">Mis responsabilidades</span>
+                </summary>
+
+                <template class="experience-template"><div class="experience-body">
+
+                  <div class="watch">
+                    <p class="location rv">
+                      San Miguel de Tucumán · Área de Salud
+                    </p>
+                  </div>
+
+                  <ul class="responsibilities">
+
+                    <li class="watch">
+                      <span class="rv">
+                        Me desempeñé como psicólogo del Centro de
+                        Atención Primaria de la Salud El Bosque,
+                        realizando terapias individuales y grupales.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Realicé charlas y tareas de Atención Primaria
+                        de la Salud (APS).
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Desarrollé tareas administrativas del área
+                        y de prevención.
+                      </span>
+                    </li>
+
+                  </ul>
+
+                </div></template><div class="experience-mount" aria-hidden="true"></div>
+              </details>
+            </div>
+          </article>
+
+          <!-- 12 FUNDACIÓN INICIATIVA -->
+
+          <article class="experience">
+
+            <div class="watch experience-period">
+              <span class="rv">
+                Marzo de 1998 – diciembre de 2000
+              </span>
+            </div>
+
+            <div class="experience-main">
+
+              <div class="watch">
+                <h3 class="rv">Fundación Iniciativa</h3>
+              </div>
+
+              <div class="watch">
+                <p class="experience-role rv">
+                  Integrante, coordinador
+                </p>
+              </div>
+
+              <details class="experience-details">
+
+                <summary class="watch">
+                  <span class="rv">Mis responsabilidades</span>
+                </summary>
+
+                <template class="experience-template"><div class="experience-body">
+
+                  <div class="watch">
+                    <p class="location rv">
+                      San Miguel de Tucumán
+                    </p>
+                  </div>
+
+                  <ul class="responsibilities">
+
+                    <li class="watch">
+                      <span class="rv">
+                        Integré el staff de la organización,
+                        conformado por los coordinadores de área.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Participé en una organización que promovía
+                        la participación y el liderazgo de los jóvenes.
+                      </span>
+                    </li>
+
+                    <li class="watch">
+                      <span class="rv">
+                        Desarrollé capacitaciones, talleres,
+                        seminarios y proyectos.
+                      </span>
+                    </li>
+
+                  </ul>
+
+                </div></template><div class="experience-mount" aria-hidden="true"></div>
+              </details>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FORMACIÓN -->
+
+    <section id="formacion"
+             class="scene education"
+             aria-labelledby="education-title">
+
+      <div class="shell education-stage" data-stage="education">
+
+        <header class="education-heading">
+
+          <div class="watch">
+            <p class="eyebrow rv">Mi formación</p>
+          </div>
+
+          <h2 id="education-title" class="section-title">
+            <span class="watch title-line">
+              <span class="rv">De la Psicología</span>
+            </span>
+            <span class="watch title-line">
+              <span class="rv">a la gestión.</span>
+            </span>
+          </h2>
+
+        </header>
+
+        <div class="education-layout">
+
+          <div class="education-side">
+
+            <div class="books-photo-plane">
+              <figure class="education-figure">
+
+                <div class="watch">
+                  <img class="rv"
+                       src="/img/03-formacion.jpg"
+                       alt="Libros de formación encuadernados sobre una mesa"
+                       width="349"
+                       height="156"
+                       loading="lazy">
+                </div>
+
+                <figcaption class="watch">
+                  <span class="mat-pie rv">
+                    Psicología · Dirección estratégica · Gestión
+                  </span>
+                </figcaption>
+
+              </figure>
+            </div>
+
+            <div class="watch">
+              <p class="rv education-context">
+                En 2005 me radiqué en la Ciudad Autónoma de Buenos
+                Aires. Allí me capacité mediante cursos de posgrado
+                en Recursos Humanos en la UBA y orienté mi desarrollo
+                profesional exclusivamente hacia esa área.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="education-file mat-hoja">
+
+            <div class="education-file-tab" aria-hidden="true"></div>
+
+            <article class="education-record">
+
+              <div class="watch">
+                <span class="education-year rv">2015</span>
+              </div>
+
+              <div class="watch">
+                <h3 class="rv">Universidad de San Andrés</h3>
+              </div>
+
+              <div class="watch">
+                <p class="rv">
+                  Programa Dirección de PyMEs.
+                  Educación ejecutiva.
+                </p>
+              </div>
+
+            </article>
+
+            <article class="education-record">
+
+              <div class="watch">
+                <span class="education-year rv">2006–2007</span>
+              </div>
+
+              <div class="watch">
+                <h3 class="rv">Universidad de Buenos Aires</h3>
+              </div>
+
+              <div class="watch">
+                <p class="rv">
+                  Especialización en Dirección Estratégica en RRHH.
+                  Recursos Humanos.
+                </p>
+              </div>
+
+            </article>
+
+            <article class="education-record">
+
+              <div class="watch">
+                <span class="education-year rv">1998–2003</span>
+              </div>
+
+              <div class="watch">
+                <h3 class="rv">Universidad Nacional de Tucumán</h3>
+              </div>
+
+              <div class="watch">
+                <p class="rv">
+                  Psicólogo. Gestión de recursos humanos y
+                  administración de personal, general.
+                </p>
+              </div>
+
+            </article>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- APTITUDES, IDIOMA Y PARTICIPACIÓN SOCIAL -->
+
+    <section id="aptitudes"
+             class="scene profile-section"
+             aria-labelledby="profile-title">
+
+      <div class="shell profile-layout">
+
+        <div class="profile-sheet">
+
+          <div class="watch">
+            <p class="eyebrow rv">Mi perfil</p>
+          </div>
+
+          <h2 id="profile-title" class="section-title">
+            <span class="watch title-line">
+              <span class="rv">Gestión</span>
+            </span>
+            <span class="watch title-line">
+              <span class="rv">de personas.</span>
+            </span>
+          </h2>
+
+          <div class="skills-file">
+
+            <div class="watch">
+              <h3 class="rv">Mis aptitudes principales</h3>
+            </div>
+
+            <ul class="skills-list">
+              <li class="watch">
+                <span class="rv" lang="en">Employee Relations</span>
+              </li>
+              <li class="watch">
+                <span class="rv" lang="en">Human Resources</span>
+              </li>
+              <li class="watch">
+                <span class="rv" lang="en">HR Consulting</span>
+              </li>
+            </ul>
+
+            <div class="language-file">
+              <div class="watch">
+                <h3 class="rv">Idioma</h3>
+              </div>
+              <div class="watch">
+                <p class="rv">Inglés</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <article class="social-file mat-hoja">
+
+          <div class="social-file-edge" aria-hidden="true"></div>
+
+          <div class="watch">
+            <p class="eyebrow rv">Participación social</p>
+          </div>
+
+          <div class="watch">
+            <h3 class="social-title rv">
+              Mi experiencia en ONG.
+            </h3>
+          </div>
+
+          <div class="watch">
+            <p class="rv">
+              Desde mi adolescencia estuve vinculado a organizaciones
+              no gubernamentales. Busqué aportar a la sociedad
+              mediante una participación activa, formando grupos de
+              trabajo para concretar diferentes proyectos.
+            </p>
+          </div>
+
+          <div class="watch">
+            <p class="rv">
+              En los últimos años de mi carrera universitaria me uní
+              al proyecto de la ONG Ariadna, vinculada a la prevención
+              de la drogadicción y el VIH, y al Centro de Atención
+              Primaria de la Salud El Bosque, donde desarrollé mi
+              profesión en el ámbito de la psicología clínica.
+            </p>
+          </div>
+
+          <div class="watch">
+            <p class="rv">
+              En Ariadna participé en el proyecto SUYAY y coordiné
+              voluntarios. En Fundación Iniciativa integré el equipo
+              de coordinación y participé en actividades de
+              formación, liderazgo y participación juvenil.
+            </p>
+          </div>
+
+          <div class="watch social-period">
+            <span class="rv">Fundación Iniciativa · 1998–2000</span>
+          </div>
+
+          <div class="watch social-period">
+            <span class="rv">Asociación Civil Ariadna · 2003–2005</span>
+          </div>
+
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+
+    <section id="contacto"
+             class="scene contact-section"
+             data-last-section
+             aria-labelledby="contact-title">
+
+      <div class="shell contact-layout">
+
+        <div class="contact-copy">
+
+          <div class="watch">
+            <p class="eyebrow rv">Conversemos</p>
+          </div>
+
+          <h2 id="contact-title" class="section-title">
+            <span class="watch title-line">
+              <span class="rv">Hablemos</span>
+            </span>
+            <span class="watch title-line">
+              <span class="rv">de tu equipo.</span>
+            </span>
+          </h2>
+
+          <div class="watch">
+            <p class="section-lead rv">
+              Si tu empresa necesita acompañamiento en selección,
+              capacitación o consultoría de Recursos Humanos,
+              podemos conversar sobre sus necesidades.
+            </p>
+          </div>
+
+          <div class="watch">
+            <button class="primary-action rv"
+                    type="button"
+                    data-contact
+                    aria-haspopup="dialog"
+                    aria-controls="contact-dialog">
+              Agendá una llamada
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+        </div>
+
+        <div class="contact-file-wrap">
+
+          <div class="contact-file mat-hoja mat-hoja--alta">
+
+            <div class="contact-file-tab" aria-hidden="true"></div>
+
+            <div class="watch">
+              <p class="contact-file-label rv">
+                Mi actividad profesional
+              </p>
+            </div>
+
+            <div class="contact-signature">
+
+              <div class="watch">
+                <p class="contact-name rv">
+                  Victor Agustin<br>Maizel
+                </p>
+              </div>
+
+              <div class="watch">
+                <p class="rv">
+                  Soy socio-titular de SYNERGIUM ARGENTINA.
+                </p>
+              </div>
+
+              <div class="watch">
+                <p class="rv">
+                  Me desempeño en la Gerencia General de RR. HH.
+                  de la consultora.
+                </p>
+              </div>
+
+            </div>
+
+            <div class="watch">
+              <a class="linkedin-link rv"
+                 href="https://www.linkedin.com/in/agustinmaizel/"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Mi perfil en LinkedIn
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <div class="shell footer-inner">
+
+      <div class="watch footer-identity">
+        <div class="rv">
+          <strong>Victor Agustin Maizel</strong>
+          <p>Psicología y Recursos Humanos</p>
+        </div>
+      </div>
+
+      <div class="watch">
+        <a class="rv"
+           href="https://www.linkedin.com/in/agustinmaizel/"
+           target="_blank"
+           rel="noopener noreferrer">
+          LinkedIn
+        </a>
+      </div>
+
+      <div class="watch">
+        <a class="rv" href="#top">
+          Volver arriba ↑
+        </a>
+      </div>
 
     </div>
 
   </footer>
 
-  <!-- AGENDA DEMOSTRATIVA / CHASIS -->
+  <!-- DIÁLOGO ORIGINAL DEL KIT -->
 
   <dialog id="contact-dialog"
-          class="contact-dialog"
-          aria-labelledby="agenda-title"
-          aria-describedby="agenda-notice">
+          aria-labelledby="dlg-title"
+          data-name="Victor Agustin Maizel">
 
-    <div class="agenda-content">
+    <div class="dlg-head">
+      <h2 id="dlg-title">Agendá una llamada</h2>
 
-      <div class="agenda-header">
-
-        <div>
-          <p class="eyebrow rv">Conversemos</p>
-          <h2 class="rv" id="agenda-title">
-            Agendá una llamada
-          </h2>
-        </div>
-
-        <button class="dialog-close rv"
-                type="button"
-                data-contact-close
-                aria-label="Cerrar agenda"
-                autofocus>
-          ×
-        </button>
-
-      </div>
-
-      <p class="agenda-description rv">
-        Elegí un día y explorá los horarios de ejemplo.
-      </p>
-
-      <div class="agenda-calendar" data-demo-calendar>
-
-        <p class="agenda-label rv" id="agenda-days-label">
-          Próximos días hábiles
-        </p>
-
-        <div class="agenda-days"
-             data-agenda-days
-             role="group"
-             aria-labelledby="agenda-days-label">
-        </div>
-
-        <p class="agenda-label rv" id="agenda-times-label">
-          Horarios de ejemplo
-        </p>
-
-        <div class="agenda-times"
-             data-agenda-times
-             role="group"
-             aria-labelledby="agenda-times-label">
-        </div>
-
-        <p class="agenda-timezone rv">
-          Hora de Buenos Aires (UTC−3)
-        </p>
-
-        <p class="agenda-selection rv"
-           data-agenda-selection
-           role="status"
-           aria-live="polite"
-           aria-atomic="true">
-          Seleccioná un día y un horario.
-        </p>
-
-      </div>
-
-      <p class="agenda-notice rv" id="agenda-notice">
-        Agenda de ejemplo. No reserva turnos reales.
-      </p>
-
+      <button class="dlg-close close"
+              type="button"
+              data-close
+              aria-label="Cerrar">×</button>
     </div>
 
+    <p class="dlg-note">
+      Agenda de ejemplo: así se va a ver el calendario cuando esté
+      conectado al del profesional. Por ahora no reserva turnos reales.
+    </p>
+
+    <div id="dlg-agenda"
+         class="dlg-agenda"
+         role="group"
+         aria-label="Horarios de ejemplo"></div>
+
+    <p id="agenda-status"
+       class="dlg-status"
+       role="status"
+       aria-live="polite"></p>
+
   </dialog>
+
+  <!-- BADGE ORIGINAL DEL KIT -->
+
+  <a class="digisdata-badge"
+     href="https://digisdatadevs.com.ar"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Sitio desarrollado por Digisdata">
+
+    <img src="/digisdata-logo.png"
+         alt="Digisdata"
+         width="22"
+         height="22">
+
+  </a>
 
 </body>
 </html>
